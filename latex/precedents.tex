@@ -1,0 +1,1437 @@
+\documentclass[11pt]{article}
+
+% ---------- Encoding, fonts ----------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage[scaled=0.9]{helvet}
+\usepackage{textcomp}
+\usepackage{microtype}
+
+% ---------- Layout ----------
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{setspace}
+\setstretch{1.08}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{1.4em}
+
+% ---------- Tables, figures ----------
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{float}
+\usepackage{pdflscape}
+\usepackage{needspace}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.7}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{5}
+\usepackage[font=small,labelfont=bf,labelsep=colon,justification=justified,singlelinecheck=false]{caption}
+\captionsetup[figure]{skip=7pt}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt}
+\setlength{\LTpre}{0.6em}
+\setlength{\LTpost}{0.9em}
+\definecolor{navy}{HTML}{1F3864}
+\definecolor{rust}{HTML}{C2542D}
+\definecolor{dotoff}{HTML}{E3DED2}
+% thin rule between table rows
+\newcommand{\rowrule}{\arrayrulecolor{black!18}\specialrule{0.3pt}{2pt}{2.5pt}\arrayrulecolor{black}}
+\newcommand{\figrowrule}{\arrayrulecolor{black!14}\specialrule{0.3pt}{0.7pt}{0.7pt}\arrayrulecolor{black}}
+% six-step scale drawn as dots: \pdots{colour}{0,1,1,0,0,0}
+\newcommand{\pdots}[2]{\tikz[baseline=-0.55ex]{\foreach \v [count=\i] in {#2}{\ifnum\v=1 \fill[#1] (\i*4.5pt,0) circle (1.6pt);\else \fill[dotoff] (\i*4.5pt,0) circle (1.6pt);\fi}}}
+
+% ---------- Lists, sections ----------
+\usepackage{enumitem}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.8em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\itshape}{\thesubsubsection}{0.8em}{}
+\titlespacing*{\section}{0pt}{1.6em}{0.6em}
+\titlespacing*{\subsection}{0pt}{1.2em}{0.4em}
+\titlespacing*{\subsubsection}{0pt}{1.0em}{0.3em}
+\setcounter{secnumdepth}{1}
+\setcounter{tocdepth}{2}
+% Figures are numbered by section, as in the web edition (Figure 1.1, 2.1, 3.1 ...)
+\counterwithin{figure}{section}
+
+% ---------- Footnotes, links ----------
+\usepackage[hang,flushmargin]{footmisc}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=navy]{hyperref}
+\hypersetup{
+  pdftitle={Precedents: Matching Frontier AI Risks to Liability Regimes},
+  pdfauthor={Harrison C. Margolin}
+}
+\urlstyle{same}
+
+% ---------- Report-specific blocks ----------
+% One AI risk in the list of the Report's risks: name, citation, then labelled lines
+\newcommand{\riskhead}[2]{\par\medskip\noindent\textbf{#1} {\small #2}\par\nopagebreak}
+\newcommand{\riskline}[1]{\noindent\hangindent=1.4em\hangafter=1 #1\par}
+% One risk in "Risk by risk": heading and a two-column block
+\newenvironment{riskblock}[1]{\par\medskip\noindent\begin{minipage}{\textwidth}\subsubsection*{#1}\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\RaggedRight\arraybackslash\leavevmode\color{black!65}}p{3.7cm}>{\RaggedRight\arraybackslash}p{\dimexpr\textwidth-3.7cm-2\tabcolsep\relax}@{}}}{\end{tabular}\end{minipage}\par}
+
+\begin{document}
+
+\begin{center}
+{\large\itshape The Ratio Method report \textperiodcentered{} AI Governance, Law-and-Economics}\\[0.9em]
+{\LARGE\bfseries Precedents: Matching Frontier AI Risks\\[0.2em] to Liability Regimes}\\[1.0em]
+\begin{minipage}{0.86\textwidth}\centering\large The eight frontier AI risks of the \textit{International AI Safety Report 2026}, read against sixteen existing liability regimes\end{minipage}\\[1.4em]
+{\large Harrison C. Margolin}\\[0.5em]
+{\normalsize September 2026; figures cite-checked October 2026.}
+\end{center}
+
+\vspace{0.2em}
+{\footnotesize\setstretch{0.92}\tableofcontents}
+\clearpage
+
+% =====================================================================
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+% =====================================================================
+
+When a new technology causes a new kind of harm, the law rarely starts from nothing. It reaches for a regime it has used before: fault-based tort for car accidents, no-fault funds for vaccine injuries, licensing for nuclear reactors. The hard question is which one.
+
+The Ratio Method, set out in a 2021 law review article,\footnote{Harrison C. Margolin \& Grant H. Frazier, \textit{The Ratio Method: Addressing Complex Tort Liability in the Fourth Industrial Revolution}, 52 St. Mary's L.J. 679 (2021).} approaches that question by breaking liability into a small set of law-and-economics variables. Every category of harm has a profile on those variables. So does every liability regime, because each regime was built for harms of a particular shape. Matching the profiles points to the precedents to build from.
+
+The Ratio Method is a design tool, but not a formula. It describes a new risk on common dimensions and finds the regulated risks with the most similar profiles. Those regimes supply the candidate elements of a design: who is liable, the standard of liability, how victims are paid, and what is required before acting. The method recommends which elements to start from. It does not prescribe a regime wholesale. A similar profile does not guarantee that the same treatment fits. Each element still needs separate analysis of the technological, economic and institutional differences. Real regimes were also shaped by politics and timing, and none of that appears in the variables.
+
+This report applies the method to the eight risks named in the \textit{International AI Safety Report 2026}. In the Ratio Method a risk is always tied to an otherwise ordinary economic activity: AI content crime is a by-product of generative media tools; cyberattacks, of AI-assisted software engineering. Social value is measured for that activity, not for the harm.
+
+The report proceeds in four parts.
+
+\begin{itemize}[leftmargin=1.5em,itemsep=0.3em,topsep=0.4em]
+\item In \hyperref[sec:variables]{Variables}, we define the eight variables and draw each one. Frequency is split in two, because how often a harm happens and how many people it hits at once call for different legal responses.
+\item \hyperref[sec:precedents]{Precedents} profiles sixteen historical regimes, from \textit{Rylands v. Fletcher} to the SAFETY Act, on those variables, and sets out what each regime requires. Together they form a map of how the law has answered each kind of profile before.
+\item \hyperref[sec:matches]{Matches} reads each AI risk against that map, variable by variable. It reports which regime each risk most resembles, where the two part ways, and whether the result holds when the matching is made stricter.
+\item \hyperref[sec:live]{Live policy} tests current AI measures in the US, the EU and the frontier labs' own safety frameworks against each match.
+\end{itemize}
+
+
+\subsection*{The economic theory behind the variables}
+\addcontentsline{toc}{subsection}{The economic theory behind the variables}
+
+The Ratio Method rests on the economic theory of tort law set out by William Landes and Richard Posner.\footnote{William M. Landes \& Richard A. Posner, \textit{The Positive Economic Theory of Tort Law}, 15 Ga. L. Rev. 851 (1981).} In that view, liability rules are tools that shape behavior. A rule decides who bears the cost of an accident, and so how much care people take and how much of a risky activity they do. Landes and Posner showed that the choice between negligence and strict liability depends on what it costs to bring a claim. Proving fault carries information costs. Proving causation and damages carries claim costs, which have nothing to do with fault. When fault is costly to prove, the law leans toward strict liability; as information costs fall, it moves toward negligence. The 2021 article takes these two costs directly as Litigation Costs 1. Type of Harm follows the same logic: the kind of event that causes an injury shapes how hard the claim is to litigate.
+
+The other variables come from Donald Gifford's study of how tort law answered earlier technological revolutions.\footnote{Donald G. Gifford, \textit{Technological Triggers to Tort Revolutions: Steam Locomotives, Autonomous Vehicles, and Accident Compensation}, 11 J. Tort L. 71 (2018).} He identified four factors: how often injuries happen, how severe they are, how hard liability is to prove, and how much society values the activity. The 2021 article turns these into Frequency, Average Damages, Litigation Costs 2 and Social Value, and measures each as a ratio so that harms from different eras can be compared. Landes and Posner add that the two liability rules differ in how much they discourage the activity itself. So the method asks what an activity is worth before choosing a rule for it.
+
+
+\subsection*{The method in use: AI cybersecurity, 2021}
+\addcontentsline{toc}{subsection}{The method in use: AI cybersecurity, 2021}
+
+The 2021 article used the method to design a liability framework for AI-driven data breaches (52 St. Mary's L.J. at 718--27). It compared a large data breach, \textit{In re Target}, with the Deepwater Horizon oil spill. The breach reached a larger share of the US population: 34\% against 16\%. Its damages per person were far smaller: 0.003\% of GDP per capita against 0.6\%. The article argued that AI-driven breaches could close that gap. It also argued that data, like oil, is a valuable resource that does widespread harm under careless oversight. On that profile, it matched AI cybersecurity to the Oil Pollution Act of 1990.
+
+The article then adapted the Act's elements rather than copying them.
+
+\needspace{9\baselineskip}
+{\small\setlength{\tabcolsep}{4.0pt}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{166.2pt}>{\RaggedRight\arraybackslash}p{295.5pt}@{}}
+\toprule
+\textbf{Oil Pollution Act} & \textbf{2021 proposal for AI cybersecurity} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+The responsible party is the vessel owner or operator. & The responsible party is the ``data carrier,'' the firm that holds and controls the data. \\
+\rowrule
+Liability is strict, capped by the size of the vessel. & Liability rises with culpability, judged against industry practice. The cap scales with the volume of data a network controls. The article's example is a \$150 million cap for a network processing 15,000 terabytes. \\
+\rowrule
+The cap is lost for gross negligence or wilful misconduct. & The same rule applies. \\
+\rowrule
+Owners must hold a certificate of financial responsibility. & Carriers hold certificates showing they can pay for a breach, backed by data insurance. \\
+\rowrule
+Removal costs are uncapped and joint and several. & Server owners bear removal costs: the federal investigation, malware removal, replacing devices, recovering data and reimbursing stolen funds. \\
+\end{longtable}}
+
+The precedent supplied the structure. Each element was then re-based for the new risk. Vessel size became data volume. Oil removal became malware removal and data recovery. This report repeats the first step for eight risks. The \hyperref[sec:live]{Live policy} section then asks which elements current law already uses. For cyberattacks, oil spill liability again ties for first. No current measure uses its cap or its financial-responsibility requirement.
+
+
+% =====================================================================
+\section{Variables}
+\label{sec:variables}
+% =====================================================================
+
+Eight variables describe any category of harm. Six are scales that run from near zero to extreme. Social Value 2 is a set of four categories, and Type of Harm asks three separate questions.
+
+
+\subsection*{I. Frequency}
+\addcontentsline{toc}{subsection}{I. Frequency}
+
+The 2021 article treats frequency as one variable. This report splits it. Car accidents are frequent, but each one hits a person or two. A reactor accident is vanishingly rare, but hits a region at once. Spread-out losses can be pooled and insured; all-at-once losses cannot, which is why the two have historically produced different regimes.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig-1-1.pdf}
+\caption[Frequency 1 measures how often the harm happens]{\textbf{Frequency 1 measures how often the harm happens}\\ Each dot is one incident in a year across the exposed population. The dots are illustrative and do not mark real locations.}
+\label{fig:1.1}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig-1-2.pdf}
+\caption[Frequency 2 counts the people one incident hits]{\textbf{Frequency 2 counts the people one incident hits}\\ The same number of incidents can mean one person harmed at a time, or a whole population at once.}
+\label{fig:1.2}
+\end{figure}
+
+
+\subsection*{II. Average Damages}
+\addcontentsline{toc}{subsection}{II. Average Damages}
+
+Average Damages measures how much each victim loses. It is expressed in terms of GDP per capita, so that an incident from 1916, from 2026, or events in different economies, can be read on the same scale.
+
+Examples: A spam call costs a tiny fraction of a year's output. A workplace injury costs about half a year. A death costs more than a hundred.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig-1-3.pdf}
+\caption[Average Damages measures the harm to each victim]{\textbf{Average Damages measures the harm to each victim}\\ Damages are expressed against GDP per capita, so that harms from different eras and economies can be compared.}
+\label{fig:1.3}
+\end{figure}
+
+
+\subsection*{III. Social Value}
+\addcontentsline{toc}{subsection}{III. Social Value}
+
+Liability is a tax on an activity, so the method asks what the activity is worth. Social Value 1 is economic: what the activity adds. Social Value 2 is cultural: how society feels about the activity itself, which has historically decided whether a harmful industry is shielded or punished.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig-1-4.pdf}
+\caption[Social value has an economic form and a cultural form]{\textbf{Social value has an economic form and a cultural form}\\ Economic value is stated in dollars a year: what the activity sells or raises, not how much good it does. How society regards the activity is the separate question on the right.}
+\label{fig:1.4}
+\end{figure}
+
+
+\subsection*{IV. Type of Harm}
+\addcontentsline{toc}{subsection}{IV. Type of Harm}
+
+Type of Harm records the mechanism: what kind of injury, how it reaches the victim, and when it shows up. The last mechanism in the figure, a product that acts on its own, is the one the historical regimes do not contain.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig-1-5.pdf}
+\caption[Type of Harm asks three questions]{\textbf{Type of Harm asks three questions}\\ Injury, mechanism and onset are coded separately. Two harms match on this variable when at least two of the three agree. Spreading and a product acting on its own appear only in the AI risks: no historical regime has either mechanism.}
+\label{fig:1.5}
+\end{figure}
+
+
+\subsection*{V. Litigation Costs}
+\addcontentsline{toc}{subsection}{V. Litigation Costs}
+
+The last two variables ask whether the courts can handle the harm at all. Litigation Costs 1 weighs the cost of finding out what happened against what the claim is worth. Litigation Costs 2 measures how hard liability is to prove once a claim is brought.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig-1-6.pdf}
+\caption[Two ways a valid claim can fail]{\textbf{Two ways a valid claim can fail}\\ Left: when information costs outweigh the claim, it is never brought. Right: when proof is hard, costs keep climbing after it is.}
+\label{fig:1.6}
+\end{figure}
+
+
+\subsection*{AI risks of the \textit{International AI Safety Report 2026}}
+\addcontentsline{toc}{subsection}{AI risks of the \textit{International AI Safety Report 2026}}
+
+The Report groups its eight risks into three categories (Chapter 2, pp.~44--95). The section and opening page in the Report follow each risk's name.
+
+
+\subsubsection*{Malicious use}
+
+\riskhead{AI content crime}{(\S 2.1.1, p.~45)}
+\riskline{\textbf{Underlying activity:} Generative media tools (image, voice, video, text)}
+\riskline{\textbf{Risk:} People use these tools to commit scams, fraud and blackmail, and to create non-consensual intimate imagery.}
+
+\riskhead{Influence and manipulation}{(\S 2.1.2, p.~50)}
+\riskline{\textbf{Underlying activity:} AI-generated persuasive content (advertising, marketing, political messaging)}
+\riskline{\textbf{Risk:} AI-generated content is used to shift people's beliefs at scale; in experiments it persuades about as well as human writing.}
+
+\riskhead{Cyberattacks}{(\S 2.1.3, p.~57)}
+\riskline{\textbf{Underlying activity:} AI-assisted software engineering and security testing}
+\riskline{\textbf{Risk:} Criminal and state-linked groups use the same capabilities to find vulnerabilities and write malicious code.}
+
+\riskhead{Biological and chemical risks}{(\S 2.1.4, p.~64)}
+\riskline{\textbf{Underlying activity:} AI-assisted life-science and chemistry research: designing proteins and drug molecules, and editing genes with tools such as CRISPR}
+\riskline{\textbf{How AI enters:} DNA and proteins are sequences, and a sequence can be read and written like code. Models trained on them can propose gene edits and new designs on a computer before anything reaches a lab. In chemistry, models built to screen drug candidates for safety can be pointed the other way, toward toxicity.}
+\riskline{\textbf{Risk:} The same models, along with general-purpose assistants that hold expert-level laboratory knowledge, can give novices help toward biological or chemical weapons, such as engineered pathogens or nerve agents.}
+
+
+\subsubsection*{Malfunctions}
+
+\riskhead{Reliability failures}{(\S 2.2.1, p.~71)}
+\riskline{\textbf{Underlying activity:} AI assistants and agents for professional and everyday tasks}
+\riskline{\textbf{Risk:} Systems fabricate facts, write flawed code and give misleading advice, often with no one positioned to catch the error.}
+
+\riskhead{Loss of control}{(\S 2.2.2, p.~76)}
+\riskline{\textbf{Underlying activity:} Development and deployment of highly autonomous frontier AI}
+\riskline{\textbf{Risk:} A system comes to operate outside anyone's control with no clear way back; the Report finds current systems cannot yet do this (\S 2.2.2, p.~76).}
+
+
+\subsubsection*{Systemic risks}
+
+\riskhead{Labour market}{(\S 2.3.1, p.~84)}
+\riskline{\textbf{Underlying activity:} Automation of cognitive work by employers}
+\riskline{\textbf{Risk:} Workers lose jobs and wages to automation, with early signs among early-career workers in exposed occupations.}
+
+\riskhead{Human autonomy}{(\S 2.3.2, p.~89)}
+\riskline{\textbf{Underlying activity:} Consumer AI assistants and companion apps}
+\riskline{\textbf{Risk:} Routine reliance weakens critical thinking and breeds uncritical trust in what the system says.}
+
+
+% =====================================================================
+\section{Precedents}
+\label{sec:precedents}
+% =====================================================================
+
+Sixteen regimes, in five groups, ordered from the least to the most departure from ordinary tort. Each is tied to the economic activity it governs. The profiles are retrospective readings: legislatures and courts were not reasoning in these variables, and politics shaped every regime listed. The last two columns show whether a regime caps or pools liability, and what it requires before acting; these are the elements the \hyperref[sec:live]{Live policy} section turns on. Each regime's full legal elements are in the \hyperref[sec:appendix]{Appendix}.
+
+\needspace{9\baselineskip}
+{\footnotesize\setlength{\tabcolsep}{4.0pt}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{89.7pt}>{\RaggedRight\arraybackslash}p{94.1pt}>{\RaggedRight\arraybackslash}p{78.8pt}>{\RaggedRight\arraybackslash}p{98.5pt}>{\RaggedRight\arraybackslash}p{76.6pt}@{}}
+\toprule
+\textbf{Regime} & \textbf{Underlying activity} & \textbf{What the regime does} & \textbf{Cap, fund or insurance} & \textbf{Required before acting} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\multicolumn{5}{@{}l}{\textbf{Group 1. Ordinary tort.}} \\*[3pt]
+Abnormally dangerous activity \textit{(Rylands, 1868)} & Hazardous land use: reservoirs, blasting, storing explosives. & Strict liability on the actor & None. & None. \\
+\rowrule
+Strict products liability \textit{(Greenman, 1963; \S 402A, 1965)} & Mass manufacture and sale of consumer goods. & Strict liability on the manufacturer & None federally; some states cap non-economic damages. & None under the doctrine itself. \\
+\rowrule
+Market-share liability \textit{(Sindell, 1980)} & Prescription drug manufacturing: DES, sold by roughly 200 firms. & Liability by market share & Each maker's exposure is limited to its share. & None. \\
+\addlinespace[5pt]
+\multicolumn{5}{@{}l}{\textbf{Group 2. Aggregation of claims.}} \\*[3pt]
+Fraud-on-the-market class action \textit{(Basic, 1988)} & Issuing and trading public securities. & Presumption + class aggregation & None; the 1995 securities reform act limits pleading and the measure of damages. & Mandatory disclosure: registration and periodic reports. \\
+\rowrule
+Statutory damages/public enforcer \textit{(FTC Act, 1914; TCPA, 1991)} & Telemarketing and mass consumer marketing. & Fixed damages; agency sues & None; damages are fixed per violation. & Consent rules and the Do Not Call registry. \\
+\rowrule
+Tobacco Master Settlement \textit{(1998)} & Manufacture and sale of cigarettes. & States recover public costs & Payments set by formula and adjusted for sales volume. & Marketing limits, including a ban on targeting youth. \\
+\rowrule
+CERCLA / Superfund \textit{(1980)} & Industrial production and chemical waste disposal. & Retroactive strict liability + fund & Superfund trust fund, financed in part by excise taxes on chemicals and petroleum. & None under CERCLA; waste handling is regulated separately. \\
+\addlinespace[5pt]
+\multicolumn{5}{@{}l}{\textbf{Group 3. No-fault funds.}} \\*[3pt]
+Workers' compensation \textit{(Germany 1884; US 1910s)} & Industrial employment: factories, railroads, mines. & No-fault benefits, employer-funded & Employer must insure or self-insure. & Proof of insurance coverage. \\
+\rowrule
+Vaccine injury compensation \textit{(1986)} & Childhood vaccine manufacture and mass immunisation. & No-fault fund; maker shielded & Trust fund financed by a \$0.75 excise tax per disease covered, per dose. & FDA licensure of each vaccine. \\
+\rowrule
+Displacement adjustment \textit{(TAA, 1962; WARN, 1988)} & Trade liberalisation and plant closings. & Notice, retraining, income support & Federal appropriations; TAA's authority lapsed in July 2022. & WARN: 60 days' notice before a mass layoff or plant closing. \\
+\addlinespace[5pt]
+\multicolumn{5}{@{}l}{\textbf{Group 4. Catastrophic risk.}} \\*[3pt]
+Ex ante licensing \textit{(FDA, NRC, FAA, Select Agent rules)} & Marketing new drugs; operating reactors; certifying aircraft and airlines; handling dangerous pathogens. & Permission before the act & None. & Approval or certification, inspection, and ongoing reporting of adverse events and incidents. \\
+\rowrule
+Price-Anderson (Nuclear Liability) \textit{(1957)} & Commercial nuclear power generation. & Channeling, insurance, pool, cap & Private insurance first (\$500 million per site), then a pool every reactor operator pays into after an accident; about \$16 billion per incident in total. & NRC license and mandatory financial protection. \\
+\rowrule
+Oil spill liability \textit{(Oil Pollution Act, 1990)} & Transporting and drilling for oil at sea. & Strict liability capped by carrier size; uncapped for gross negligence; proof of financial responsibility; trust fund & Capped by vessel size or facility type; no cap for gross negligence or breaking safety rules. Trust fund financed by a per-barrel tax. & Certificate of financial responsibility (proof of ability to pay up to the cap) and response plans. \\
+\rowrule
+Space Liability Convention \textit{(1972)} & Government and commercial space launch. & Absolute liability on launching state & None in the treaty; US launch licensees must insure to a set amount, with federal indemnification above it. & National launch licensing (the FAA in the US). \\
+\addlinespace[5pt]
+\multicolumn{5}{@{}l}{\textbf{Group 5. Shields.}} \\*[3pt]
+Intermediary immunity \textit{(CDA s.230, 1996)} & Hosting user-generated content online. & Intermediary immune; third party liable & Not applicable. & None; good-faith moderation is protected. \\
+\rowrule
+SAFETY Act \textit{(2002)} & Selling anti-terrorism and security technology. & Liability capped at insurance level & Liability capped at the insurance DHS sets. & Voluntary DHS review and designation. \\
+\end{longtable}}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig-2-1.pdf}
+\caption[Familiar harms on each scale]{\textbf{Familiar harms on each scale}\\ The six scaled variables, each marked in its own unit, with familiar harms and doctrines placed on them. Dollar figures use a US GDP per capita of about \$85,000. Scales marked judgment have no natural unit and are coded in six ordered steps.}
+\label{fig:2.1}
+\end{figure}
+
+
+% =====================================================================
+\section{Matches}
+\label{sec:matches}
+% =====================================================================
+
+Each risk is compared, variable by variable, against every regime. A variable matches when the two sit on the same step of its scale or one step apart. Regimes are ranked by matches minus misses, with equal weights, and every result is re-run under strict matching, where only the same step counts. The full rules are in the \hyperref[sec:appendix]{Appendix}.
+
+Figure 3.1, which opens below, lays every profile side by side. To see why a risk matched a regime, read the risk's row against the regime's row. Social Value 2 matches only on the same category, and Type of Harm when two of its three parts agree.
+
+Some shapes stand out. Licensing and Price-Anderson share one: incidents near zero, high to extreme reach per incident, and the highest damages step. Biological and chemical risks and loss of control have the same shape.
+
+\begin{figure}[p]
+\centering
+{\sffamily\fontsize{7}{8.2}\selectfont\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.0}
+\begin{tabular}{@{}>{\RaggedRight\arraybackslash}m{2.45cm}>{\centering\arraybackslash}m{1.2cm}>{\centering\arraybackslash}m{1.2cm}>{\centering\arraybackslash}m{1.2cm}>{\centering\arraybackslash}m{1.2cm}>{\RaggedRight\arraybackslash}m{3.55cm}>{\centering\arraybackslash}m{1.9cm}>{\centering\arraybackslash}m{1.2cm}>{\centering\arraybackslash}m{1.2cm}@{}}
+ & \multicolumn{1}{>{\centering\arraybackslash}m{1.2cm}}{\textbf{Frequency~1}\newline{\fontsize{6}{7}\selectfont\color{black!60}incident rate}} & \multicolumn{1}{>{\centering\arraybackslash}m{1.2cm}}{\textbf{Frequency~2}\newline{\fontsize{6}{7}\selectfont\color{black!60}scale per incident}} & \multicolumn{1}{>{\centering\arraybackslash}m{1.2cm}}{\textbf{Average Damages}\newline{\fontsize{6}{7}\selectfont\color{black!60}per victim}} & \multicolumn{1}{>{\centering\arraybackslash}m{1.2cm}}{\textbf{Social Value~1}\newline{\fontsize{6}{7}\selectfont\color{black!60}economic}} & \multicolumn{1}{>{\centering\arraybackslash}m{3.55cm}}{\textbf{Social Value~2}\newline{\fontsize{6}{7}\selectfont\color{black!60}cultural}} & \multicolumn{1}{>{\centering\arraybackslash}m{1.9cm}}{\textbf{Type of Harm}\newline{\fontsize{6}{7}\selectfont\color{black!60}injury \textperiodcentered{} mechanism}} & \multicolumn{1}{>{\centering\arraybackslash}m{1.2cm}}{\textbf{Litigation Costs~1}\newline{\fontsize{6}{7}\selectfont\color{black!60}information vs claim}} & \multicolumn{1}{>{\centering\arraybackslash}m{1.2cm}}{\textbf{Litigation Costs~2}\newline{\fontsize{6}{7}\selectfont\color{black!60}difficulty of proof}} \\[2pt]
+\specialrule{0.6pt}{1pt}{1pt}
+\multicolumn{9}{@{}l}{\textbf{Group 1. Ordinary tort}} \\*[1pt]
+Abnormally dangerous & \pdots{navy}{0,1,0,0,0,0} & \pdots{navy}{0,1,1,0,0,0} & \pdots{navy}{0,0,0,1,0,0} & \pdots{navy}{0,0,1,0,0,0} & \textbf{Split}\newline{\fontsize{6}{7}\selectfont\color{black!60}Tolerated, uncommon} & physical~\textperiodcentered{} actor & \pdots{navy}{0,0,1,0,0,0} & \pdots{navy}{0,0,0,1,0,0} \\
+\figrowrule
+Products liability & \pdots{navy}{0,0,0,1,0,0} & \pdots{navy}{0,1,0,0,0,0} & \pdots{navy}{0,0,1,0,0,0} & \pdots{navy}{0,0,0,1,0,0} & \textbf{Accepting}\newline{\fontsize{6}{7}\selectfont\color{black!60}of mass-produced goods} & physical~\textperiodcentered{} product & \pdots{navy}{0,0,0,1,0,0} & \pdots{navy}{0,0,0,1,0,0} \\
+\figrowrule
+Market-share & \pdots{navy}{0,0,1,0,0,0} & \pdots{navy}{0,1,0,0,0,0} & \pdots{navy}{0,0,0,1,1,0} & \pdots{navy}{0,0,0,1,0,0} & \textbf{Accepting}\newline{\fontsize{6}{7}\selectfont\color{black!60}Medicine is valued} & physical~\textperiodcentered{} product & \pdots{navy}{0,0,0,1,0,0} & \pdots{navy}{0,0,0,0,1,0} \\
+\addlinespace[3pt]
+\multicolumn{9}{@{}l}{\textbf{Group 2. Aggregation of claims}} \\*[1pt]
+Class action & \pdots{navy}{0,1,0,0,0,0} & \pdots{navy}{0,0,0,1,1,0} & \pdots{navy}{0,1,0,0,0,0} & \pdots{navy}{0,0,0,1,0,0} & \textbf{Accepting}\newline{\fontsize{6}{7}\selectfont\color{black!60}Public investing is ordinary} & financial~\textperiodcentered{} actor & \pdots{navy}{0,0,0,1,0,0} & \pdots{navy}{0,0,0,0,1,0} \\
+\figrowrule
+Statutory damages & \pdots{navy}{0,0,0,0,0,1} & \pdots{navy}{0,1,0,0,0,0} & \pdots{navy}{1,0,0,0,0,0} & \pdots{navy}{0,0,1,0,0,0} & \textbf{Averse}\newline{\fontsize{6}{7}\selectfont\color{black!60}Unsolicited calls are widely resented} & financial, rights~\textperiodcentered{} actor & \pdots{navy}{0,0,0,0,1,0} & \pdots{navy}{0,0,1,0,0,0} \\
+\figrowrule
+Tobacco settlement & \pdots{navy}{0,0,0,1,0,0} & \pdots{navy}{0,1,0,0,0,0} & \pdots{navy}{0,0,0,0,1,1} & \pdots{navy}{0,1,0,0,0,0} & \textbf{Averse}\newline{\fontsize{6}{7}\selectfont\color{black!60}By 1998 public opinion had turned against smoking} & physical~\textperiodcentered{} product & \pdots{navy}{0,0,0,1,0,0} & \pdots{navy}{0,0,0,0,1,0} \\
+\figrowrule
+CERCLA & \pdots{navy}{0,0,1,0,0,0} & \pdots{navy}{0,0,0,1,0,0} & \pdots{navy}{0,0,0,1,0,0} & \pdots{navy}{0,0,0,1,0,0} & \textbf{Split}\newline{\fontsize{6}{7}\selectfont\color{black!60}Industry valued, dumping feared} & environmental, physical~\textperiodcentered{} actor & \pdots{navy}{0,0,0,1,0,0} & \pdots{navy}{0,0,0,0,1,0} \\
+\addlinespace[3pt]
+\multicolumn{9}{@{}l}{\textbf{Group 3. No-fault funds}} \\*[1pt]
+Workers' comp & \pdots{navy}{0,0,0,1,0,0} & \pdots{navy}{0,1,0,0,0,0} & \pdots{navy}{0,0,1,0,0,0} & \pdots{navy}{0,0,0,0,1,0} & \textbf{Accepting}\newline{\fontsize{6}{7}\selectfont\color{black!60}of industrialization} & physical~\textperiodcentered{} actor & \pdots{navy}{0,0,0,1,0,0} & \pdots{navy}{0,0,0,0,1,0} \\
+\figrowrule
+Vaccine fund & \pdots{navy}{1,0,0,0,0,0} & \pdots{navy}{0,1,0,0,0,0} & \pdots{navy}{0,0,0,1,0,0} & \pdots{navy}{0,0,0,0,1,0} & \textbf{Strongly favorable} & physical~\textperiodcentered{} product & \pdots{navy}{0,0,0,1,0,0} & \pdots{navy}{0,0,0,1,0,0} \\
+\figrowrule
+Displacement adj. & \pdots{navy}{0,0,1,0,0,0} & \pdots{navy}{0,0,1,1,0,0} & \pdots{navy}{0,0,1,1,0,0} & \pdots{navy}{0,0,0,0,1,0} & \textbf{Split}\newline{\fontsize{6}{7}\selectfont\color{black!60}Trade valued, closings resented} & financial~\textperiodcentered{} actor & {\color{black!50}N/A} & {\color{black!50}N/A} \\
+\addlinespace[3pt]
+\multicolumn{9}{@{}l}{\textbf{Group 4. Catastrophic risk}} \\*[1pt]
+Ex ante licensing & \pdots{navy}{1,0,0,0,0,0} & \pdots{navy}{0,0,0,1,1,1} & \pdots{navy}{0,0,0,0,0,1} & \pdots{navy}{0,0,0,1,0,0} & \textbf{Split}\newline{\fontsize{6}{7}\selectfont\color{black!60}Valued but feared} & physical~\textperiodcentered{} actor & {\color{black!50}N/A} & {\color{black!50}N/A} \\
+\figrowrule
+Price-Anderson & \pdots{navy}{1,0,0,0,0,0} & \pdots{navy}{0,0,0,1,1,0} & \pdots{navy}{0,0,0,0,0,1} & \pdots{navy}{0,0,0,1,0,0} & \textbf{Split}\newline{\fontsize{6}{7}\selectfont\color{black!60}The state wanted the industry} & physical~\textperiodcentered{} actor & \pdots{navy}{0,1,0,0,0,0} & {\color{black!50}N/A} \\
+\figrowrule
+Oil spill liability & \pdots{navy}{1,1,0,0,0,0} & \pdots{navy}{0,0,0,1,1,0} & \pdots{navy}{0,1,1,0,0,0} & \pdots{navy}{0,0,0,0,1,0} & \textbf{Split}\newline{\fontsize{6}{7}\selectfont\color{black!60}Fuel valued, spills feared} & environmental, financial~\textperiodcentered{} actor & \pdots{navy}{0,0,1,0,0,0} & \pdots{navy}{0,0,1,0,0,0} \\
+\figrowrule
+Space convention & \pdots{navy}{1,0,0,0,0,0} & \pdots{navy}{1,1,0,0,0,0} & \pdots{navy}{0,0,0,1,0,0} & \pdots{navy}{0,0,0,1,0,0} & \textbf{Favorable} & physical~\textperiodcentered{} actor & \pdots{navy}{0,0,0,1,0,0} & \pdots{navy}{0,0,0,1,0,0} \\
+\addlinespace[3pt]
+\multicolumn{9}{@{}l}{\textbf{Group 5. Shields}} \\*[1pt]
+Section 230 & \pdots{navy}{0,0,0,0,1,0} & \pdots{navy}{0,1,0,0,0,0} & \pdots{navy}{0,1,1,0,0,0} & \pdots{navy}{0,0,0,0,1,0} & \textbf{Strongly favorable}\newline{\fontsize{6}{7}\selectfont\color{black!60}(speech)} & financial, rights~\textperiodcentered{} third party & \pdots{navy}{0,0,0,1,0,0} & \pdots{navy}{0,0,0,1,0,0} \\
+\figrowrule
+SAFETY Act & \pdots{navy}{1,0,0,0,0,0} & \pdots{navy}{0,0,0,1,0,0} & \pdots{navy}{0,0,0,0,0,1} & \pdots{navy}{0,0,0,1,0,0} & \textbf{Favorable} & physical~\textperiodcentered{} third party & \pdots{navy}{0,0,1,0,0,0} & \pdots{navy}{0,0,1,0,0,0} \\
+\addlinespace[3pt]
+\multicolumn{9}{@{}l}{\color{rust}\textbf{AI risks, International AI Safety Report 2026}} \\*[1pt]
+AI content crime & \pdots{rust}{0,0,1,1,0,0} & \pdots{rust}{0,1,0,0,0,0} & \pdots{rust}{0,1,1,0,0,0} & \pdots{rust}{0,0,0,1,0,0} & \textbf{Split}\newline{\fontsize{6}{7}\selectfont\color{black!60}Popular; contested over deepfakes and creators' rights} & financial, rights~\textperiodcentered{} third party & \pdots{rust}{0,0,0,1,0,0} & \pdots{rust}{0,0,0,1,0,0} \\
+\figrowrule
+Influence / manipulation & \pdots{rust}{0,1,1,0,0,0} & \pdots{rust}{0,0,0,0,1,0} & \pdots{rust}{1,1,0,0,0,0} & \pdots{rust}{0,0,0,1,0,0} & \textbf{Split}\newline{\fontsize{6}{7}\selectfont\color{black!60}Persuasion is ordinary and protected; AI-made persuasion is distrusted} & rights~\textperiodcentered{} third party & \pdots{rust}{0,0,0,0,1,0} & \pdots{rust}{0,0,0,0,1,0} \\
+\figrowrule
+Cyberattacks & \pdots{rust}{0,0,1,0,0,0} & \pdots{rust}{0,0,0,0,1,0} & \pdots{rust}{0,1,1,0,0,0} & \pdots{rust}{0,0,0,1,0,0} & \textbf{Accepting}\newline{\fontsize{6}{7}\selectfont\color{black!60}of automated coding and security tools} & financial~\textperiodcentered{} third party & \pdots{rust}{0,0,0,1,0,0} & \pdots{rust}{0,0,1,0,0,0} \\
+\figrowrule
+Biological and chemical & \pdots{rust}{1,0,0,0,0,0} & \pdots{rust}{0,0,0,0,1,1} & \pdots{rust}{0,0,0,0,0,1} & \pdots{rust}{0,0,0,1,0,0} & \textbf{Favorable}\newline{\fontsize{6}{7}\selectfont\color{black!60}Medical research is strongly valued} & biological, physical~\textperiodcentered{} spreading & {\color{black!50}N/A} & {\color{black!50}N/A} \\
+\figrowrule
+Reliability failures & \pdots{rust}{0,0,0,0,1,0} & \pdots{rust}{0,1,0,0,0,0} & \pdots{rust}{0,1,1,0,0,0} & \pdots{rust}{0,0,0,0,1,0} & \textbf{Accepting}\newline{\fontsize{6}{7}\selectfont\color{black!60}Tolerant of errors so far} & financial~\textperiodcentered{} product & \pdots{rust}{0,0,1,0,0,0} & \pdots{rust}{0,0,0,1,0,0} \\
+\figrowrule
+Loss of control & \pdots{rust}{1,0,0,0,0,0} & \pdots{rust}{0,0,0,0,0,1} & \pdots{rust}{0,0,0,0,0,1} & \pdots{rust}{0,0,0,1,0,0} & \textbf{Split}\newline{\fontsize{6}{7}\selectfont\color{black!60}Wanted for productivity, feared for autonomy} & financial, physical~\textperiodcentered{} product acts on its own & {\color{black!50}N/A} & {\color{black!50}N/A} \\
+\figrowrule
+Labour market & \pdots{rust}{0,0,1,0,0,0} & \pdots{rust}{0,0,1,1,0,0} & \pdots{rust}{0,0,1,1,0,0} & \pdots{rust}{0,0,0,0,1,0} & \textbf{Split}\newline{\fontsize{6}{7}\selectfont\color{black!60}Gains valued, job loss feared} & financial~\textperiodcentered{} actor & {\color{black!50}N/A} & {\color{black!50}N/A} \\
+\figrowrule
+Human autonomy & \pdots{rust}{0,0,0,1,0,0} & \pdots{rust}{0,1,0,0,0,0} & \pdots{rust}{0,1,1,0,0,0} & \pdots{rust}{0,0,1,0,0,0} & \textbf{Split} & psychological~\textperiodcentered{} product & \pdots{rust}{0,0,0,1,0,0} & \pdots{rust}{0,0,0,0,1,0} \\
+\specialrule{0.6pt}{1pt}{0pt}
+\end{tabular}}
+\par\vspace{5pt}
+\begin{minipage}{\textwidth}\sffamily\fontsize{7.5}{9}\selectfont\color{black!70} Dots run from near zero (left) to extreme (right); more than one filled dot marks a range. Regimes in navy; AI risks in orange. Full coding and sources are in the \hyperref[sec:appendix]{Appendix}.\end{minipage}
+\caption[How a risk matches a regime]{\textbf{How a risk matches a regime}\\ Each row is one profile on the eight variables. Regimes are grouped as in the Precedents table; the eight AI risks follow in orange. Social Value 2 is written out with its reason, as worded in the Appendix. Type of Harm shows injury and mechanism; onset is in the Appendix.}
+\label{fig:3.1}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\fontsize{6.5}{7.5}\selectfont]
+\node[anchor=south west,rotate=48,inner sep=1pt,font=\sffamily\fontsize{7}{8}\selectfont] at (0.294,0.12) {Abnormally dangerous};
+\node[anchor=south west,rotate=48,inner sep=1pt,font=\sffamily\fontsize{7}{8}\selectfont] at (0.994,0.12) {Products liability};
+\node[anchor=south west,rotate=48,inner sep=1pt,font=\sffamily\fontsize{7}{8}\selectfont] at (1.694,0.12) {Market-share};
+\node[anchor=south west,rotate=48,inner sep=1pt,font=\sffamily\fontsize{7}{8}\selectfont] at (2.614,0.12) {Class action};
+\node[anchor=south west,rotate=48,inner sep=1pt,font=\sffamily\fontsize{7}{8}\selectfont] at (3.314,0.12) {Statutory damages};
+\node[anchor=south west,rotate=48,inner sep=1pt,font=\sffamily\fontsize{7}{8}\selectfont] at (4.014,0.12) {Tobacco settlement};
+\node[anchor=south west,rotate=48,inner sep=1pt,font=\sffamily\fontsize{7}{8}\selectfont] at (4.714,0.12) {CERCLA};
+\node[anchor=south west,rotate=48,inner sep=1pt,font=\sffamily\fontsize{7}{8}\selectfont] at (5.634,0.12) {Workers' comp};
+\node[anchor=south west,rotate=48,inner sep=1pt,font=\sffamily\fontsize{7}{8}\selectfont] at (6.334,0.12) {Vaccine fund};
+\node[anchor=south west,rotate=48,inner sep=1pt,font=\sffamily\fontsize{7}{8}\selectfont] at (7.034,0.12) {Displacement adj.};
+\node[anchor=south west,rotate=48,inner sep=1pt,font=\sffamily\fontsize{7}{8}\selectfont] at (7.954,0.12) {Ex ante licensing};
+\node[anchor=south west,rotate=48,inner sep=1pt,font=\sffamily\fontsize{7}{8}\selectfont] at (8.654,0.12) {Price-Anderson};
+\node[anchor=south west,rotate=48,inner sep=1pt,font=\sffamily\fontsize{7}{8}\selectfont] at (9.354,0.12) {Oil spill liability};
+\node[anchor=south west,rotate=48,inner sep=1pt,font=\sffamily\fontsize{7}{8}\selectfont] at (10.054,0.12) {Space convention};
+\node[anchor=south west,rotate=48,inner sep=1pt,font=\sffamily\fontsize{7}{8}\selectfont] at (10.974,0.12) {Section 230};
+\node[anchor=south west,rotate=48,inner sep=1pt,font=\sffamily\fontsize{7}{8}\selectfont] at (11.674,0.12) {SAFETY Act};
+\node[anchor=east,align=right,inner sep=0pt,font=\sffamily\fontsize{7.5}{8.5}\selectfont] at (-0.18,-0.340) {AI content crime};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,96;green,114;blue,145}] (0.030,-0.030) rectangle (0.670,-0.650);
+\draw[rounded corners=1.2pt,draw=rust,line width=1.1pt] (0.050,-0.050) rectangle (0.650,-0.630);
+\node[inner sep=0pt,text=white] at (0.350,-0.340) {\textbf{7/8}};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,139;green,152;blue,174}] (0.730,-0.030) rectangle (1.370,-0.650);
+\node[inner sep=0pt,text=white] at (1.050,-0.340) {6/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,139;green,152;blue,174}] (1.430,-0.030) rectangle (2.070,-0.650);
+\node[inner sep=0pt,text=white] at (1.750,-0.340) {6/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,139;green,152;blue,174}] (2.350,-0.030) rectangle (2.990,-0.650);
+\node[inner sep=0pt,text=white] at (2.670,-0.340) {6/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,139;green,152;blue,174}] (3.050,-0.030) rectangle (3.690,-0.650);
+\node[inner sep=0pt,text=white] at (3.370,-0.340) {6/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,210;green,215;blue,224}] (3.750,-0.030) rectangle (4.390,-0.650);
+\node[inner sep=0pt,text=black!70] at (4.070,-0.340) {4/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,139;green,152;blue,174}] (4.450,-0.030) rectangle (5.090,-0.650);
+\node[inner sep=0pt,text=white] at (4.770,-0.340) {6/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,139;green,152;blue,174}] (5.370,-0.030) rectangle (6.010,-0.650);
+\node[inner sep=0pt,text=white] at (5.690,-0.340) {6/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,177;green,185;blue,201}] (6.070,-0.030) rectangle (6.710,-0.650);
+\node[inner sep=0pt,text=black!70] at (6.390,-0.340) {5/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,177;green,185;blue,201}] (6.770,-0.030) rectangle (7.410,-0.650);
+\node[inner sep=0pt,text=black!70] at (7.090,-0.340) {5/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,253;green,253;blue,253}] (7.690,-0.030) rectangle (8.330,-0.650);
+\node[inner sep=0pt,text=black!70] at (8.010,-0.340) {2/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,253;green,253;blue,253}] (8.390,-0.030) rectangle (9.030,-0.650);
+\node[inner sep=0pt,text=black!70] at (8.710,-0.340) {2/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,96;green,114;blue,145}] (9.090,-0.030) rectangle (9.730,-0.650);
+\draw[rounded corners=1.2pt,draw=rust,line width=1.1pt] (9.110,-0.050) rectangle (9.710,-0.630);
+\node[inner sep=0pt,text=white] at (9.410,-0.340) {\textbf{7/8}};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,177;green,185;blue,201}] (9.790,-0.030) rectangle (10.430,-0.650);
+\node[inner sep=0pt,text=black!70] at (10.110,-0.340) {5/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,96;green,114;blue,145}] (10.710,-0.030) rectangle (11.350,-0.650);
+\draw[rounded corners=1.2pt,draw=rust,line width=1.1pt] (10.730,-0.050) rectangle (11.330,-0.630);
+\node[inner sep=0pt,text=white] at (11.030,-0.340) {\textbf{7/8}};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,210;green,215;blue,224}] (11.410,-0.030) rectangle (12.050,-0.650);
+\node[inner sep=0pt,text=black!70] at (11.730,-0.340) {4/8};
+\node[anchor=east,align=right,inner sep=0pt,font=\sffamily\fontsize{7.5}{8.5}\selectfont] at (-0.18,-1.020) {Influence / manipulation};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,210;green,215;blue,224}] (0.030,-0.710) rectangle (0.670,-1.330);
+\node[inner sep=0pt,text=black!70] at (0.350,-1.020) {4/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,177;green,185;blue,201}] (0.730,-0.710) rectangle (1.370,-1.330);
+\node[inner sep=0pt,text=black!70] at (1.050,-1.020) {5/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,210;green,215;blue,224}] (1.430,-0.710) rectangle (2.070,-1.330);
+\node[inner sep=0pt,text=black!70] at (1.750,-1.020) {4/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,139;green,152;blue,174}] (2.350,-0.710) rectangle (2.990,-1.330);
+\draw[rounded corners=1.2pt,draw=rust,line width=1.1pt] (2.370,-0.730) rectangle (2.970,-1.310);
+\node[inner sep=0pt,text=white] at (2.670,-1.020) {\textbf{6/8}};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,239;green,241;blue,244}] (3.050,-0.710) rectangle (3.690,-1.330);
+\node[inner sep=0pt,text=black!70] at (3.370,-1.020) {3/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,239;green,241;blue,244}] (3.750,-0.710) rectangle (4.390,-1.330);
+\node[inner sep=0pt,text=black!70] at (4.070,-1.020) {3/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,139;green,152;blue,174}] (4.450,-0.710) rectangle (5.090,-1.330);
+\draw[rounded corners=1.2pt,draw=rust,line width=1.1pt] (4.470,-0.730) rectangle (5.070,-1.310);
+\node[inner sep=0pt,text=white] at (4.770,-1.020) {\textbf{6/8}};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,177;green,185;blue,201}] (5.370,-0.710) rectangle (6.010,-1.330);
+\node[inner sep=0pt,text=black!70] at (5.690,-1.020) {5/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,210;green,215;blue,224}] (6.070,-0.710) rectangle (6.710,-1.330);
+\node[inner sep=0pt,text=black!70] at (6.390,-1.020) {4/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,177;green,185;blue,201}] (6.770,-0.710) rectangle (7.410,-1.330);
+\node[inner sep=0pt,text=black!70] at (7.090,-1.020) {5/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,210;green,215;blue,224}] (7.690,-0.710) rectangle (8.330,-1.330);
+\node[inner sep=0pt,text=black!70] at (8.010,-1.020) {4/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,210;green,215;blue,224}] (8.390,-0.710) rectangle (9.030,-1.330);
+\node[inner sep=0pt,text=black!70] at (8.710,-1.020) {4/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,177;green,185;blue,201}] (9.090,-0.710) rectangle (9.730,-1.330);
+\node[inner sep=0pt,text=black!70] at (9.410,-1.020) {5/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,210;green,215;blue,224}] (9.790,-0.710) rectangle (10.430,-1.330);
+\node[inner sep=0pt,text=black!70] at (10.110,-1.020) {4/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,177;green,185;blue,201}] (10.710,-0.710) rectangle (11.350,-1.330);
+\node[inner sep=0pt,text=black!70] at (11.030,-1.020) {5/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,239;green,241;blue,244}] (11.410,-0.710) rectangle (12.050,-1.330);
+\node[inner sep=0pt,text=black!70] at (11.730,-1.020) {3/8};
+\node[anchor=east,align=right,inner sep=0pt,font=\sffamily\fontsize{7.5}{8.5}\selectfont] at (-0.18,-1.700) {Cyberattacks};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,177;green,185;blue,201}] (0.030,-1.390) rectangle (0.670,-2.010);
+\node[inner sep=0pt,text=black!70] at (0.350,-1.700) {5/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,139;green,152;blue,174}] (0.730,-1.390) rectangle (1.370,-2.010);
+\node[inner sep=0pt,text=white] at (1.050,-1.700) {6/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,177;green,185;blue,201}] (1.430,-1.390) rectangle (2.070,-2.010);
+\node[inner sep=0pt,text=black!70] at (1.750,-1.700) {5/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,96;green,114;blue,145}] (2.350,-1.390) rectangle (2.990,-2.010);
+\draw[rounded corners=1.2pt,draw=rust,line width=1.1pt] (2.370,-1.410) rectangle (2.970,-1.990);
+\node[inner sep=0pt,text=white] at (2.670,-1.700) {\textbf{7/8}};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,177;green,185;blue,201}] (3.050,-1.390) rectangle (3.690,-2.010);
+\node[inner sep=0pt,text=black!70] at (3.370,-1.700) {5/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,253;green,253;blue,253}] (3.750,-1.390) rectangle (4.390,-2.010);
+\node[inner sep=0pt,text=black!70] at (4.070,-1.700) {2/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,177;green,185;blue,201}] (4.450,-1.390) rectangle (5.090,-2.010);
+\node[inner sep=0pt,text=black!70] at (4.770,-1.700) {5/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,177;green,185;blue,201}] (5.370,-1.390) rectangle (6.010,-2.010);
+\node[inner sep=0pt,text=black!70] at (5.690,-1.700) {5/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,210;green,215;blue,224}] (6.070,-1.390) rectangle (6.710,-2.010);
+\node[inner sep=0pt,text=black!70] at (6.390,-1.700) {4/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,210;green,215;blue,224}] (6.770,-1.390) rectangle (7.410,-2.010);
+\node[inner sep=0pt,text=black!70] at (7.090,-1.700) {4/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,253;green,253;blue,253}] (7.690,-1.390) rectangle (8.330,-2.010);
+\node[inner sep=0pt,text=black!70] at (8.010,-1.700) {2/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,253;green,253;blue,253}] (8.390,-1.390) rectangle (9.030,-2.010);
+\node[inner sep=0pt,text=black!70] at (8.710,-1.700) {2/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,96;green,114;blue,145}] (9.090,-1.390) rectangle (9.730,-2.010);
+\draw[rounded corners=1.2pt,draw=rust,line width=1.1pt] (9.110,-1.410) rectangle (9.710,-1.990);
+\node[inner sep=0pt,text=white] at (9.410,-1.700) {\textbf{7/8}};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,210;green,215;blue,224}] (9.790,-1.390) rectangle (10.430,-2.010);
+\node[inner sep=0pt,text=black!70] at (10.110,-1.700) {4/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,177;green,185;blue,201}] (10.710,-1.390) rectangle (11.350,-2.010);
+\node[inner sep=0pt,text=black!70] at (11.030,-1.700) {5/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,177;green,185;blue,201}] (11.410,-1.390) rectangle (12.050,-2.010);
+\node[inner sep=0pt,text=black!70] at (11.730,-1.700) {5/8};
+\node[anchor=east,align=right,inner sep=0pt,font=\sffamily\fontsize{7.5}{8.5}\selectfont] at (-0.18,-2.380) {Biological and chemical};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,253;green,253;blue,253}] (0.030,-2.070) rectangle (0.670,-2.690);
+\node[inner sep=0pt,text=black!70] at (0.350,-2.380) {2/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,253;green,253;blue,253}] (0.730,-2.070) rectangle (1.370,-2.690);
+\node[inner sep=0pt,text=black!70] at (1.050,-2.380) {1/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,253;green,253;blue,253}] (1.430,-2.070) rectangle (2.070,-2.690);
+\node[inner sep=0pt,text=black!70] at (1.750,-2.380) {2/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,239;green,241;blue,244}] (2.350,-2.070) rectangle (2.990,-2.690);
+\node[inner sep=0pt,text=black!70] at (2.670,-2.380) {3/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,253;green,253;blue,253}] (3.050,-2.070) rectangle (3.690,-2.690);
+\node[inner sep=0pt,text=black!70] at (3.370,-2.380) {1/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,253;green,253;blue,253}] (3.750,-2.070) rectangle (4.390,-2.690);
+\node[inner sep=0pt,text=black!70] at (4.070,-2.380) {1/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,253;green,253;blue,253}] (4.450,-2.070) rectangle (5.090,-2.690);
+\node[inner sep=0pt,text=black!70] at (4.770,-2.380) {2/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,253;green,253;blue,253}] (5.370,-2.070) rectangle (6.010,-2.690);
+\node[inner sep=0pt,text=black!70] at (5.690,-2.380) {1/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,239;green,241;blue,244}] (6.070,-2.070) rectangle (6.710,-2.690);
+\node[inner sep=0pt,text=black!70] at (6.390,-2.380) {3/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,246;green,247;blue,249}] (6.770,-2.070) rectangle (7.410,-2.690);
+\node[inner sep=0pt,text=black!70] at (7.090,-2.380) {2/6};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,165;green,175;blue,193}] (7.690,-2.070) rectangle (8.330,-2.690);
+\draw[rounded corners=1.2pt,draw=rust,line width=1.1pt] (7.710,-2.090) rectangle (8.310,-2.670);
+\node[inner sep=0pt,text=black!70] at (8.010,-2.380) {\textbf{4/6}};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,192;green,199;blue,212}] (8.390,-2.070) rectangle (9.030,-2.690);
+\node[inner sep=0pt,text=black!70] at (8.710,-2.380) {4/7};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,239;green,241;blue,244}] (9.090,-2.070) rectangle (9.730,-2.690);
+\node[inner sep=0pt,text=black!70] at (9.410,-2.380) {3/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,239;green,241;blue,244}] (9.790,-2.070) rectangle (10.430,-2.690);
+\node[inner sep=0pt,text=black!70] at (10.110,-2.380) {3/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,253;green,253;blue,253}] (10.710,-2.070) rectangle (11.350,-2.690);
+\node[inner sep=0pt,text=black!70] at (11.030,-2.380) {2/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,177;green,185;blue,201}] (11.410,-2.070) rectangle (12.050,-2.690);
+\draw[rounded corners=1.2pt,draw=rust,line width=1.1pt] (11.430,-2.090) rectangle (12.030,-2.670);
+\node[inner sep=0pt,text=black!70] at (11.730,-2.380) {\textbf{5/8}};
+\node[anchor=east,align=right,inner sep=0pt,font=\sffamily\fontsize{7.5}{8.5}\selectfont] at (-0.18,-3.180) {Reliability failures};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,210;green,215;blue,224}] (0.030,-2.870) rectangle (0.670,-3.490);
+\node[inner sep=0pt,text=black!70] at (0.350,-3.180) {4/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,49;green,72;blue,112}] (0.730,-2.870) rectangle (1.370,-3.490);
+\draw[rounded corners=1.2pt,draw=rust,line width=1.1pt] (0.750,-2.890) rectangle (1.350,-3.470);
+\node[inner sep=0pt,text=white] at (1.050,-3.180) {\textbf{8/8}};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,139;green,152;blue,174}] (1.430,-2.870) rectangle (2.070,-3.490);
+\node[inner sep=0pt,text=white] at (1.750,-3.180) {6/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,139;green,152;blue,174}] (2.350,-2.870) rectangle (2.990,-3.490);
+\node[inner sep=0pt,text=white] at (2.670,-3.180) {6/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,177;green,185;blue,201}] (3.050,-2.870) rectangle (3.690,-3.490);
+\node[inner sep=0pt,text=black!70] at (3.370,-3.180) {5/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,210;green,215;blue,224}] (3.750,-2.870) rectangle (4.390,-3.490);
+\node[inner sep=0pt,text=black!70] at (4.070,-3.180) {4/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,210;green,215;blue,224}] (4.450,-2.870) rectangle (5.090,-3.490);
+\node[inner sep=0pt,text=black!70] at (4.770,-3.180) {4/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,96;green,114;blue,145}] (5.370,-2.870) rectangle (6.010,-3.490);
+\node[inner sep=0pt,text=white] at (5.690,-3.180) {7/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,139;green,152;blue,174}] (6.070,-2.870) rectangle (6.710,-3.490);
+\node[inner sep=0pt,text=white] at (6.390,-3.180) {6/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,239;green,241;blue,244}] (6.770,-2.870) rectangle (7.410,-3.490);
+\node[inner sep=0pt,text=black!70] at (7.090,-3.180) {3/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,253;green,253;blue,253}] (7.690,-2.870) rectangle (8.330,-3.490);
+\node[inner sep=0pt,text=black!70] at (8.010,-3.180) {1/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,253;green,253;blue,253}] (8.390,-2.870) rectangle (9.030,-3.490);
+\node[inner sep=0pt,text=black!70] at (8.710,-3.180) {2/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,177;green,185;blue,201}] (9.090,-2.870) rectangle (9.730,-3.490);
+\node[inner sep=0pt,text=black!70] at (9.410,-3.180) {5/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,177;green,185;blue,201}] (9.790,-2.870) rectangle (10.430,-3.490);
+\node[inner sep=0pt,text=black!70] at (10.110,-3.180) {5/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,96;green,114;blue,145}] (10.710,-2.870) rectangle (11.350,-3.490);
+\node[inner sep=0pt,text=white] at (11.030,-3.180) {7/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,239;green,241;blue,244}] (11.410,-2.870) rectangle (12.050,-3.490);
+\node[inner sep=0pt,text=black!70] at (11.730,-3.180) {3/8};
+\node[anchor=east,align=right,inner sep=0pt,font=\sffamily\fontsize{7.5}{8.5}\selectfont] at (-0.18,-3.860) {Loss of control};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,239;green,241;blue,244}] (0.030,-3.550) rectangle (0.670,-4.170);
+\node[inner sep=0pt,text=black!70] at (0.350,-3.860) {3/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,253;green,253;blue,253}] (0.730,-3.550) rectangle (1.370,-4.170);
+\node[inner sep=0pt,text=black!70] at (1.050,-3.860) {1/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,253;green,253;blue,253}] (1.430,-3.550) rectangle (2.070,-4.170);
+\node[inner sep=0pt,text=black!70] at (1.750,-3.860) {2/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,239;green,241;blue,244}] (2.350,-3.550) rectangle (2.990,-4.170);
+\node[inner sep=0pt,text=black!70] at (2.670,-3.860) {3/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,253;green,253;blue,253}] (3.050,-3.550) rectangle (3.690,-4.170);
+\node[inner sep=0pt,text=black!70] at (3.370,-3.860) {1/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,253;green,253;blue,253}] (3.750,-3.550) rectangle (4.390,-4.170);
+\node[inner sep=0pt,text=black!70] at (4.070,-3.860) {1/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,253;green,253;blue,253}] (4.450,-3.550) rectangle (5.090,-4.170);
+\node[inner sep=0pt,text=black!70] at (4.770,-3.860) {2/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,253;green,253;blue,253}] (5.370,-3.550) rectangle (6.010,-4.170);
+\node[inner sep=0pt,text=black!70] at (5.690,-3.860) {1/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,253;green,253;blue,253}] (6.070,-3.550) rectangle (6.710,-4.170);
+\node[inner sep=0pt,text=black!70] at (6.390,-3.860) {2/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,246;green,247;blue,249}] (6.770,-3.550) rectangle (7.410,-4.170);
+\node[inner sep=0pt,text=black!70] at (7.090,-3.860) {2/6};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,109;green,126;blue,154}] (7.690,-3.550) rectangle (8.330,-4.170);
+\draw[rounded corners=1.2pt,draw=rust,line width=1.1pt] (7.710,-3.570) rectangle (8.310,-4.150);
+\node[inner sep=0pt,text=white] at (8.010,-3.860) {\textbf{5/6}};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,150;green,161;blue,182}] (8.390,-3.550) rectangle (9.030,-4.170);
+\node[inner sep=0pt,text=black!70] at (8.710,-3.860) {5/7};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,210;green,215;blue,224}] (9.090,-3.550) rectangle (9.730,-4.170);
+\node[inner sep=0pt,text=black!70] at (9.410,-3.860) {4/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,253;green,253;blue,253}] (9.790,-3.550) rectangle (10.430,-4.170);
+\node[inner sep=0pt,text=black!70] at (10.110,-3.860) {2/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,253;green,253;blue,253}] (10.710,-3.550) rectangle (11.350,-4.170);
+\node[inner sep=0pt,text=black!70] at (11.030,-3.860) {1/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,239;green,241;blue,244}] (11.410,-3.550) rectangle (12.050,-4.170);
+\node[inner sep=0pt,text=black!70] at (11.730,-3.860) {3/8};
+\node[anchor=east,align=right,inner sep=0pt,font=\sffamily\fontsize{7.5}{8.5}\selectfont] at (-0.18,-4.660) {Labour market};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,210;green,215;blue,224}] (0.030,-4.350) rectangle (0.670,-4.970);
+\node[inner sep=0pt,text=black!70] at (0.350,-4.660) {4/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,210;green,215;blue,224}] (0.730,-4.350) rectangle (1.370,-4.970);
+\node[inner sep=0pt,text=black!70] at (1.050,-4.660) {4/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,210;green,215;blue,224}] (1.430,-4.350) rectangle (2.070,-4.970);
+\node[inner sep=0pt,text=black!70] at (1.750,-4.660) {4/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,177;green,185;blue,201}] (2.350,-4.350) rectangle (2.990,-4.970);
+\node[inner sep=0pt,text=black!70] at (2.670,-4.660) {5/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,253;green,253;blue,253}] (3.050,-4.350) rectangle (3.690,-4.970);
+\node[inner sep=0pt,text=black!70] at (3.370,-4.660) {2/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,239;green,241;blue,244}] (3.750,-4.350) rectangle (4.390,-4.970);
+\node[inner sep=0pt,text=black!70] at (4.070,-4.660) {3/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,139;green,152;blue,174}] (4.450,-4.350) rectangle (5.090,-4.970);
+\node[inner sep=0pt,text=white] at (4.770,-4.660) {6/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,210;green,215;blue,224}] (5.370,-4.350) rectangle (6.010,-4.970);
+\node[inner sep=0pt,text=black!70] at (5.690,-4.660) {4/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,239;green,241;blue,244}] (6.070,-4.350) rectangle (6.710,-4.970);
+\node[inner sep=0pt,text=black!70] at (6.390,-4.660) {3/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,49;green,72;blue,112}] (6.770,-4.350) rectangle (7.410,-4.970);
+\draw[rounded corners=1.2pt,draw=rust,line width=1.1pt] (6.790,-4.370) rectangle (7.390,-4.950);
+\draw[rounded corners=1.8pt,draw=black,line width=0.8pt] (6.720,-4.300) rectangle (7.460,-5.020);
+\node[inner sep=0pt,text=white] at (7.090,-4.660) {\textbf{6/6}};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,210;green,215;blue,224}] (7.690,-4.350) rectangle (8.330,-4.970);
+\node[inner sep=0pt,text=black!70] at (8.010,-4.660) {3/6};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,228;green,231;blue,236}] (8.390,-4.350) rectangle (9.030,-4.970);
+\node[inner sep=0pt,text=black!70] at (8.710,-4.660) {3/7};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,139;green,152;blue,174}] (9.090,-4.350) rectangle (9.730,-4.970);
+\node[inner sep=0pt,text=white] at (9.410,-4.660) {6/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,239;green,241;blue,244}] (9.790,-4.350) rectangle (10.430,-4.970);
+\node[inner sep=0pt,text=black!70] at (10.110,-4.660) {3/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,239;green,241;blue,244}] (10.710,-4.350) rectangle (11.350,-4.970);
+\node[inner sep=0pt,text=black!70] at (11.030,-4.660) {3/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,253;green,253;blue,253}] (11.410,-4.350) rectangle (12.050,-4.970);
+\node[inner sep=0pt,text=black!70] at (11.730,-4.660) {2/8};
+\node[anchor=east,align=right,inner sep=0pt,font=\sffamily\fontsize{7.5}{8.5}\selectfont] at (-0.18,-5.340) {Human autonomy};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,139;green,152;blue,174}] (0.030,-5.030) rectangle (0.670,-5.650);
+\node[inner sep=0pt,text=white] at (0.350,-5.340) {6/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,139;green,152;blue,174}] (0.730,-5.030) rectangle (1.370,-5.650);
+\node[inner sep=0pt,text=white] at (1.050,-5.340) {6/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,96;green,114;blue,145}] (1.430,-5.030) rectangle (2.070,-5.650);
+\draw[rounded corners=1.2pt,draw=rust,line width=1.1pt] (1.450,-5.050) rectangle (2.050,-5.630);
+\node[inner sep=0pt,text=white] at (1.750,-5.340) {\textbf{7/8}};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,210;green,215;blue,224}] (2.350,-5.030) rectangle (2.990,-5.650);
+\node[inner sep=0pt,text=black!70] at (2.670,-5.340) {4/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,210;green,215;blue,224}] (3.050,-5.030) rectangle (3.690,-5.650);
+\node[inner sep=0pt,text=black!70] at (3.370,-5.340) {4/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,139;green,152;blue,174}] (3.750,-5.030) rectangle (4.390,-5.650);
+\node[inner sep=0pt,text=white] at (4.070,-5.340) {6/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,139;green,152;blue,174}] (4.450,-5.030) rectangle (5.090,-5.650);
+\node[inner sep=0pt,text=white] at (4.770,-5.340) {6/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,177;green,185;blue,201}] (5.370,-5.030) rectangle (6.010,-5.650);
+\node[inner sep=0pt,text=black!70] at (5.690,-5.340) {5/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,210;green,215;blue,224}] (6.070,-5.030) rectangle (6.710,-5.650);
+\node[inner sep=0pt,text=black!70] at (6.390,-5.340) {4/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,210;green,215;blue,224}] (6.770,-5.030) rectangle (7.410,-5.650);
+\node[inner sep=0pt,text=black!70] at (7.090,-5.340) {4/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,253;green,253;blue,253}] (7.690,-5.030) rectangle (8.330,-5.650);
+\node[inner sep=0pt,text=black!70] at (8.010,-5.340) {2/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,253;green,253;blue,253}] (8.390,-5.030) rectangle (9.030,-5.650);
+\node[inner sep=0pt,text=black!70] at (8.710,-5.340) {2/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,239;green,241;blue,244}] (9.090,-5.030) rectangle (9.730,-5.650);
+\node[inner sep=0pt,text=black!70] at (9.410,-5.340) {3/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,177;green,185;blue,201}] (9.790,-5.030) rectangle (10.430,-5.650);
+\node[inner sep=0pt,text=black!70] at (10.110,-5.340) {5/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,177;green,185;blue,201}] (10.710,-5.030) rectangle (11.350,-5.650);
+\node[inner sep=0pt,text=black!70] at (11.030,-5.340) {5/8};
+\fill[rounded corners=1.2pt,fill={rgb,255:red,253;green,253;blue,253}] (11.410,-5.030) rectangle (12.050,-5.650);
+\node[inner sep=0pt,text=black!70] at (11.730,-5.340) {2/8};
+\draw[black!25,line width=0.5pt] (2.210,0.05) -- (2.210,-6.230);
+\draw[black!25,line width=0.5pt] (5.230,0.05) -- (5.230,-6.230);
+\draw[black!25,line width=0.5pt] (7.550,0.05) -- (7.550,-6.230);
+\draw[black!25,line width=0.5pt] (10.570,0.05) -- (10.570,-6.230);
+\node[anchor=north,inner sep=0pt,font=\sffamily\bfseries\fontsize{7}{8}\selectfont] at (1.050,-5.880) {Ordinary tort};
+\node[anchor=north,inner sep=0pt,font=\sffamily\bfseries\fontsize{7}{8}\selectfont] at (3.720,-5.880) {Aggregation of claims};
+\node[anchor=north,inner sep=0pt,font=\sffamily\bfseries\fontsize{7}{8}\selectfont] at (6.390,-5.880) {No-fault funds};
+\node[anchor=north,inner sep=0pt,font=\sffamily\bfseries\fontsize{7}{8}\selectfont] at (9.060,-5.880) {Catastrophic risk};
+\node[anchor=north,inner sep=0pt,font=\sffamily\bfseries\fontsize{7}{8}\selectfont] at (11.380,-5.880) {Shields};
+\draw[black!45,line width=0.6pt] (-3.25,-0.040) -- (-3.25,-2.680);
+\node[rotate=90,anchor=south,align=center,inner sep=2pt,font=\sffamily\bfseries\fontsize{7}{8}\selectfont] at (-3.25,-1.360) {Malicious\\use};
+\draw[black!45,line width=0.6pt] (-3.25,-2.880) -- (-3.25,-4.160);
+\node[rotate=90,anchor=south,align=center,inner sep=2pt,font=\sffamily\bfseries\fontsize{7}{8}\selectfont] at (-3.25,-3.520) {Malfunctions};
+\draw[black!45,line width=0.6pt] (-3.25,-4.360) -- (-3.25,-5.640);
+\node[rotate=90,anchor=south,align=center,inner sep=2pt,font=\sffamily\bfseries\fontsize{7}{8}\selectfont] at (-3.25,-5.000) {Systemic\\risks};
+\end{tikzpicture}
+\par\vspace{6pt}
+\begin{minipage}{\textwidth}\sffamily\fontsize{7.5}{9}\selectfont\color{black!70} Cell: variables matched of those compared. Darker is closer. Orange outline: closest regime for that risk. Select any cell to compare the two profiles.\end{minipage}
+\par\vspace{5pt}{\color{black!25}\rule{\textwidth}{0.4pt}}\par\vspace{6pt}
+\includegraphics[width=\textwidth]{fig-3-2-profile.pdf}
+\caption[The catastrophic risks match the regimes built for catastrophe and almost nothing else]{\textbf{The catastrophic risks match the regimes built for catastrophe and almost nothing else}\\ Every AI risk against every historical regime. Select a cell to see the risk (orange) against the regime (navy), variable by variable. A grey link joins the two where they match. For Type of Harm, the parts the two share are underlined.}
+\label{fig:3.2}
+\end{figure}
+
+
+\subsection*{Risk by risk}
+\addcontentsline{toc}{subsection}{Risk by risk}
+
+
+\begin{riskblock}{AI content crime}
+Underlying activity & Generative media tools: image, voice, video and text generation. \\
+Closest regime & Three-way tie: abnormally dangerous activity; oil spill liability; intermediary immunity (s.230) \textit{(7 of 8 each)} \\
+Where it diverges & Abnormally dangerous activity: Type of Harm (a third party does the harm). Oil spill liability: Frequency 2. Section 230: Social Value 2. \\
+Holds under strict matching? & No. Strict products liability leads at 6 of 8; Section 230 is second. \\
+Output & \textbf{No stable analogue. Candidates: strict liability on the tool's provider; intermediary immunity; strict products liability.} \\
+\end{riskblock}
+
+
+\begin{riskblock}{Influence / manipulation}
+Underlying activity & AI-generated persuasive content: advertising, marketing, political messaging. \\
+Closest regime & Tie: fraud-on-the-market class action; CERCLA \textit{(6 of 8 each)} \\
+Where it diverges & Fraud-on-the-market: Social Value 2 and Type of Harm (no priced loss to measure). CERCLA: Average Damages and Type of Harm. \\
+Holds under strict matching? & Partly. Fraud-on-the-market leads alone at 5 of 8. \\
+Output & \textbf{Presumption of causation + aggregated claim, brought by a public enforcer.} \\
+\end{riskblock}
+
+
+\begin{riskblock}{Cyberattacks}
+Underlying activity & AI-assisted software engineering and security testing. \\
+Closest regime & Tie: fraud-on-the-market class action; oil spill liability \textit{(7 of 8 each)} \\
+Where it diverges & Class action: Litigation Costs 2 (a breach is easier to prove than reliance). Oil spill liability: Social Value 2. \\
+Holds under strict matching? & Partly. The class action leads alone at 6 of 8; oil spill liability falls to 4 of 8. \\
+Output & \textbf{Aggregated claims with a presumption of harm; or oil-spill-style liability: strict, capped by the carrier's size, with proof of financial responsibility and a trust fund. The second is what the 2021 article proposed.} \\
+\end{riskblock}
+
+
+\begin{riskblock}{Biological and chemical}
+Underlying activity & AI-assisted biological and chemical research. \\
+Closest regime & Tie: ex ante licensing; SAFETY Act \textit{(4 of 6; 5 of 8)} \\
+Where it diverges & Type of Harm on both: the harm spreads on its own, and no historical regime has that mechanism. Licensing also misses Social Value 2; the SAFETY Act misses both Litigation Costs columns, which it loses only because the risk is coded N/A there, see Limitations. \\
+Holds under strict matching? & Yes. Licensing leads alone under strict matching. \\
+Output & \textbf{Permission before release, with a certified liability cap for developers whose safeguards are approved.} \\
+\end{riskblock}
+
+
+\begin{riskblock}{Reliability failures}
+Underlying activity & AI assistants and agents used for professional and everyday tasks. \\
+Closest regime & Strict products liability \textit{(8 of 8)} \\
+Where it diverges & None under adjacent matching. One step apart on Frequency 1, Social Value 1 and Litigation Costs 1. \\
+Holds under strict matching? & No. Section 230 leads at 6 of 8; products liability is second at 5 of 8. \\
+Output & \textbf{Strict liability on the developer for defects. Tort generally does not compensate pure economic loss, so contract and warranty still govern most claims.} \\
+\end{riskblock}
+
+
+\begin{riskblock}{Loss of control}
+Underlying activity & Developing and deploying highly autonomous frontier AI systems. \\
+Closest regime & Ex ante licensing \textit{(5 of 6)} \\
+Where it diverges & Type of Harm: the product itself is the agent, which no historical regime contemplates. Litigation Costs are not compared (N/A on both sides); the N/A coding favours licensing on these two columns, see Limitations. \\
+Holds under strict matching? & Yes. \\
+Output & \textbf{Permission before deployment. Price-Anderson is second (5 of 7) and suggests a pool for the residual.} \\
+\end{riskblock}
+
+
+\begin{riskblock}{Labour market}
+Underlying activity & Employers automating cognitive work. \\
+Closest regime & Displacement adjustment \textit{(6 of 6)} \\
+Where it diverges & None on the compared columns. Litigation Costs not compared (N/A on both sides). Differs on who pays. \\
+Holds under strict matching? & Yes. \\
+Output & \textbf{Notice, retraining, income support, with workers' comp financing (employer-funded), per Section IV.C of the article.} \\
+\end{riskblock}
+
+
+\begin{riskblock}{Human autonomy}
+Underlying activity & Consumer AI assistants and companion apps. \\
+Closest regime & Market-share liability \textit{(7 of 8)} \\
+Where it diverges & Social Value 2: prescription drugs are accepted; consumer AI companions divide opinion. \\
+Holds under strict matching? & No. The tobacco settlement and workers' compensation tie at 5 of 8; market-share liability drops to 4 of 8. \\
+Output & \textbf{Liability shared across providers by market share. Not stable: tobacco-style recovery of public costs is the other candidate.} \\
+\end{riskblock}
+
+
+% =====================================================================
+\section{Live policy}
+\label{sec:live}
+% =====================================================================
+
+The matches say which regime each risk most resembles. This section asks whether the measures now in force, or under serious consideration, use that regime's elements. It reviews US federal and state law, EU law, and the published safety frameworks of Anthropic, OpenAI and Google DeepMind. Status is as of November 2026. Sources are listed in the \hyperref[sec:appendix]{Appendix}.
+
+Each assessment takes one of three forms. A match \textit{holds} where live measures use the core elements of the matched regime. It \textit{partly holds} where they use some of its elements and omit at least one core element. It \textit{departs} where live measures follow a different regime.
+
+\needspace{9\baselineskip}
+{\small\setlength{\tabcolsep}{4.0pt}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{89.2pt}>{\RaggedRight\arraybackslash}p{160.5pt}>{\RaggedRight\arraybackslash}p{133.7pt}>{\RaggedRight\arraybackslash}p{62.4pt}@{}}
+\toprule
+\textbf{AI risk} & \textbf{Matched regime} & \textbf{Live measures follow} & \textbf{Assessment} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+AI content crime & Short list: intermediary immunity; abnormally dangerous activity; strict products liability & Intermediary immunity, conditioned on takedown & Holds \\
+\rowrule
+Influence / manipulation & Fraud-on-the-market class action & An outright ban enforced by regulators & Partly holds \\
+\rowrule
+Cyberattacks & Fraud-on-the-market class action; oil spill liability & Breach class actions and incident reporting; no oil-spill elements & Partly holds \\
+\rowrule
+Biological and chemical & Ex ante licensing; SAFETY Act & Testing and reporting, without permission or a liability cap & Partly holds \\
+\rowrule
+Reliability failures & Strict products liability & Strict products liability (EU, from December 2026) & Holds \\
+\rowrule
+Loss of control & Ex ante licensing; Price-Anderson second & Testing and reporting, without permission or a pool & Partly holds \\
+\rowrule
+Labour market & Displacement adjustment & Layoff notice only; retraining support lapsed in 2022 & Partly holds \\
+\rowrule
+Human autonomy & Market-share liability (not stable) & Statutory damages and public enforcers & Departs \\
+\end{longtable}}
+
+
+\subsection*{AI content crime}
+
+\textit{Matched regime.} A short list: strict liability on the tool's provider, intermediary immunity, or strict products liability.
+
+\textit{United States.} The \textit{TAKE IT DOWN Act}, Pub. L. No. 119-12 (2025), makes it a federal crime to knowingly publish non-consensual intimate images, real or AI-generated. Since May 19, 2026, covered platforms must remove such images within 48 hours of a valid request. A failure to remove is enforced by the FTC as an unfair or deceptive practice. Platforms are not liable for removing material in good faith. The \textit{NO FAKES Act} would create a federal right in a person's voice and likeness. It would reach both unauthorized digital replicas and tools built mainly to make them, with a notice-and-takedown safe harbor for platforms. The Senate Judiciary Committee approved it in June 2026. A request to pass it by unanimous consent failed on objection in September 2026.
+
+\textit{European Union.} Article 50 of the AI Act, Regulation (EU) 2024/1689, has applied since August 2, 2026. Providers of generative systems must mark outputs in a machine-readable form, and deployers must disclose deepfakes. Systems already on the market have until December 2, 2026 to meet the marking duty. The Digital Omnibus, Regulation (EU) 2026/1744, adds a prohibition from December 2, 2026 on AI systems that generate non-consensual intimate imagery or child sexual abuse material.
+
+\textit{Assessment: holds.} Live law adopts the intermediary-immunity candidate. Liability falls on the person who makes or shares the content. The platform keeps its protection if it removes the content on notice. Liability on the tool's provider appears only for tools built mainly for abuse.
+
+
+\subsection*{Influence / manipulation}
+
+\textit{Matched regime.} Fraud-on-the-market: a presumption of causation and an aggregated claim, brought by a public enforcer.
+
+\textit{United States.} No federal statute addresses AI persuasion as such. Section 5 of the FTC Act, 15 U.S.C. \S~45, which prohibits unfair or deceptive practices, applies to AI-generated advertising as to any other.
+
+\textit{European Union.} Article 5(1)(a) of the AI Act has applied since February 2, 2025. It prohibits AI systems that deploy subliminal, purposefully manipulative or deceptive techniques. The test is whether the system materially distorts behaviour and causes, or is reasonably likely to cause, significant harm. Intent is not required. Fines reach \texteuro{}35 million or 7\% of worldwide annual turnover, whichever is higher (Art. 99(3)). Article 5(1)(b) separately prohibits exploiting vulnerabilities due to age, disability or socio-economic situation. Under the Digital Services Act, Regulation (EU) 2022/2065, very large platforms must also assess and mitigate systemic risks to civic discourse and electoral processes (Arts. 34--35).
+
+\textit{Frontier developers.} Google DeepMind's Frontier Safety Framework tracks harmful manipulation as an exploratory critical capability. Anthropic's and OpenAI's frameworks do not list it as a tracked category.
+
+\textit{Assessment: partly holds.} The EU keeps two elements of the match: a public enforcer, and liability without proof of intent, much as fraud-on-the-market presumes reliance. It omits the third. No measure aggregates the claims of the people misled.
+
+
+\subsection*{Cyberattacks}
+
+\textit{Matched regime.} Two candidates. The first is aggregated claims with a presumption of harm. The second is oil-spill-style liability: strict, capped by the developer's size, with proof of financial responsibility and a trust fund.
+
+\textit{United States.} Data-breach claims are litigated as class actions. Since December 2023, public companies must disclose material cybersecurity incidents within four business days on Form 8-K, Item 1.05. The final rule under the \textit{Cyber Incident Reporting for Critical Infrastructure Act of 2022} (CIRCIA) would require covered entities to report incidents within 72 hours and ransom payments within 24 hours. It went to the Office of Information and Regulatory Affairs in October 2026 and is expected in 2027.
+
+\textit{European Union.} The Cyber Resilience Act, Regulation (EU) 2024/2847, requires security by design and conformity assessment for products with digital elements, including software. Manufacturers have had to report actively exploited vulnerabilities and severe incidents since September 11, 2026. The remaining obligations apply from December 11, 2027. Under the Product Liability Directive, breach of a mandatory safety requirement supports a presumption of defect. Providers of general-purpose models with systemic risk must also ensure adequate cybersecurity protection (AI Act, Art. 55(1)(d)).
+
+\textit{Frontier developers.} OpenAI's Preparedness Framework tracks cybersecurity. In September 2026, OpenAI rated a model Critical in cyber and restricted its cyber uses to vetted defenders. Google DeepMind's framework also tracks cyber. Anthropic's Responsible Scaling Policy dropped cyber as a formal threshold in its 2026 rewrite.
+
+\textit{Assessment: partly holds.} The class-action candidate holds. Breaches are litigated in aggregate, and disclosure rules supply the facts those claims need. The oil-spill candidate has no counterpart. No measure caps a developer's liability by size, requires proof of financial responsibility, or establishes a fund.
+
+
+\subsection*{Biological and chemical}
+
+\textit{Matched regime.} Permission before release, as in ex ante licensing, with a certified liability cap for developers whose safeguards are approved, as in the SAFETY Act.
+
+\textit{United States.} No federal permission regime exists. The \textit{Artificial Intelligence Risk Evaluation Act}, S. 2938, 119th Cong. (2025), would establish a Department of Energy evaluation program and bar deployment of covered systems outside it. It has been before the Senate Commerce Committee since September 2025. California's \textit{Transparency in Frontier Artificial Intelligence Act}, SB 53 (2025), has been in force since January 1, 2026. It requires large frontier developers to publish a safety framework and report critical safety incidents to the Office of Emergency Services. It does not require approval. New York's \textit{RAISE Act}, as amended in March 2026, takes effect on January 1, 2027 on similar terms. California's SB 813 began as a certification scheme that would have given audited developers a rebuttable presumption of reasonable care. The enacted version (Cal. Stats. 2026, ch. 179) dropped the presumption. An audit is now relevant to a claim of harm but not conclusive.
+
+\textit{European Union.} Since August 2, 2025, providers of general-purpose models with systemic risk must evaluate their models, including adversarial testing, assess and mitigate systemic risks, and report serious incidents to the AI Office (AI Act, Art. 55). Models trained with more than 10\textsuperscript{25} floating-point operations are presumed to carry systemic risk (Art. 51). Since August 2, 2026, the Commission can request information, evaluate models, and require restriction, withdrawal or recall. Fines reach \texteuro{}15 million or 3\% of worldwide annual turnover (Art. 101). This is supervision after release, not permission before it.
+
+\textit{Frontier developers.} All three frameworks set chemical and biological capability thresholds. Anthropic has applied its ASL-3 protections since May 2025. OpenAI restricts its most capable life-science models to vetted users.
+
+\textit{Assessment: partly holds.} The licensing element is arriving as mandatory testing and reporting, without a permission step. The SAFETY Act element was proposed in California and removed before enactment.
+
+
+\subsection*{Reliability failures}
+
+\textit{Matched regime.} Strict products liability on the developer for defects.
+
+\textit{United States.} In \textit{Garcia v. Character Technologies, Inc.} (M.D. Fla. May 21, 2025), the court let products-liability claims proceed against a chatbot app, treating it as a product, and declined to dismiss on First Amendment grounds. The case settled in January 2026. Coordinated cases against OpenAI in California state court (\textit{In re ChatGPT Product Liability Cases}, JCCP No. 5431) turn on the same question. OpenAI argues that ChatGPT is a service. The \textit{AI LEAD Act}, S. 2937, 119th Cong. (2025), would create a federal cause of action against AI developers for defective design, failure to warn, breach of warranty, and strict liability. It has been before the Senate Judiciary Committee since September 2025. The \textit{RISE Act}, S. 2081, 119th Cong. (2025), points the other way. It would shield developers from civil liability when licensed professionals use their tools, on condition that the developer publishes its model specifications.
+
+\textit{European Union.} The Product Liability Directive, Directive (EU) 2024/2853, treats software, including AI systems, as a product. Liability is strict and uncapped. Courts may order disclosure of evidence. Defect and causation may be presumed where technical complexity makes proof excessively difficult (Arts. 9--10). It applies to products placed on the market from December 9, 2026, which is also the transposition deadline. Most member states have not finished transposing it. The proposed AI Liability Directive, a fault-based complement, was withdrawn in October 2025.
+
+\textit{Assessment: holds.} The EU adopts strict products liability for AI from December 2026. US courts and bills lean the same way. The RISE Act's shield resembles Section 230, which leads under strict matching. The live debate runs between the two regimes the scorecard names.
+
+
+\subsection*{Loss of control}
+
+\textit{Matched regime.} Permission before deployment, as in ex ante licensing, with a Price-Anderson-style pool for the residual risk.
+
+\textit{United States.} No permission regime exists. SB 53 and the RAISE Act require published safety frameworks and incident reporting. The \textit{Artificial Intelligence Risk Evaluation Act}'s evaluation program would cover loss-of-control risks; it has not moved. In June 2026, Anthropic's chief executive proposed mandatory third-party testing in four areas, including loss of control, with authority for the government to block or deter deployment. We found no introduced bill that would require liability insurance or create a compensation pool.
+
+\textit{European Union.} The duties for general-purpose models with systemic risk apply, as above. The Commission can require restriction or recall.
+
+\textit{Frontier developers.} Anthropic's Responsible Scaling Policy sets thresholds for misalignment and for automated AI research. OpenAI's Preparedness Framework tracks AI self-improvement. Google DeepMind's Frontier Safety Framework requires a safety case review before external launch, and before large internal deployments once a model reaches its machine-learning research thresholds.
+
+\textit{Assessment: partly holds.} Live measures take licensing's inspection and reporting elements. None requires permission, though the June 2026 proposal comes closest. Nothing resembles the Price-Anderson pool.
+
+
+\subsection*{Labour market}
+
+\textit{Matched regime.} Displacement adjustment: notice, retraining and income support, financed by employers, as the 2021 article proposed.
+
+\textit{United States.} The WARN Act, 29 U.S.C. \S\S~2101--2109, requires 60 days' notice of a plant closing or mass layoff. It applies to AI-driven layoffs that meet its thresholds. Since March 2025, New York's WARN filings have asked whether AI contributed to a layoff. None of more than 160 filers has said yes. The \textit{AI-Related Job Impacts Clarity Act}, S. 3108, 119th Cong. (2025), would require quarterly reporting of AI-related layoffs to the Department of Labor. It has not moved since its introduction in November 2025. Trade Adjustment Assistance for workers lapsed on July 1, 2022. Bills to reauthorize it have been introduced, but none extends it to AI displacement.
+
+\textit{Assessment: partly holds.} The notice element is live. Retraining and income support lapsed with Trade Adjustment Assistance, and no measure requires employers to fund them.
+
+
+\subsection*{Human autonomy}
+
+\textit{Matched regime.} Market-share liability, or tobacco-style recovery of public costs. Neither is stable.
+
+\textit{United States.} California's SB 243 (2025) has been in force since January 1, 2026. Operators of companion chatbots must disclose that they are not human, maintain a suicide and self-harm protocol, and protect known minors. A person injured may recover actual damages or \$1,000 per violation, whichever is greater. SB 1119 (2026), signed in September 2026, adds age assurance, risk assessments before launch, default time limits for children, and penalties of up to \$15,000 per child for intentional violations. The \textit{GUARD Act}, S. 3062, 119th Cong. (2025), would bar minors from AI companions. The Senate Judiciary Committee approved it 22--0 in April 2026. Florida's attorney general sued OpenAI in June 2026. The FTC has been studying companion chatbots under its Section 6(b) authority since September 2025.
+
+\textit{European Union.} The AI Act requires chatbots to disclose that the user is interacting with AI (Art. 50(1)). It prohibits AI that exploits vulnerabilities due to age (Art. 5(1)(b)).
+
+\textit{Assessment: departs.} Live law follows the statutory-damages and public-enforcer regime: fixed damages per violation, product rules and suits by attorneys general. Market-share liability appears nowhere. State attorney-general suits are, however, the route that led to the tobacco settlement.
+
+
+% =====================================================================
+\section{Discussion}
+% =====================================================================
+
+Five of the eight results hold under strict matching: manipulation, cyberattacks, biological and chemical risks, loss of control and labour market keep a leading regime when only same-step matches count. Three do not. AI content crime, reliability failures and human autonomy change their leading regime, and their outputs should be read as candidates.
+
+\noindent \textbf{Catastrophic risks.} The method separates the catastrophic risks robustly. Biological and chemical risks and loss of control match licensing and the catastrophe regimes. They match nothing in ordinary tort, under every matching rule and weighting tried.
+
+\noindent \textbf{The other six risks.} Here the method discriminates weakly. Eight equal-weight columns with one-step adjacency leave a three-way tie for content crime and two-way ties for manipulation and cyberattacks. Three leaders change under strict matching.
+
+\noindent \textbf{Weight sensitivity.} Every ranking was re-run under six alternative weightings: Type of Harm doubled; Average Damages doubled; both doubled; both Frequency columns doubled; Litigation Costs halved; Social Value 2 dropped.
+
+\begin{itemize}[leftmargin=1.5em,itemsep=0.3em,topsep=0.4em]
+\item No weighting changes the leader for the four risks that have a single one: reliability failures, loss of control, labour market and human autonomy. The closest call is reliability failures, where dropping Social Value 2 brings Section 230 level with products liability.
+\item For the four tied risks, the weightings break the ties in different directions, almost always toward a regime already in the tie.
+\item The exceptions are both for manipulation: doubling Type of Harm adds Section 230 to the tie, and halving Litigation Costs adds displacement adjustment and oil spill liability.
+\end{itemize}
+
+\noindent \textbf{Reading the outputs.} Weights decide between near neighbours; they do not produce new matches. For the tied risks, the output is a short list, not a selection. Even a single leader supplies elements to build from, not a regime to adopt wholesale.
+
+\noindent \textbf{Live policy.} Live policy holds the match for two risks: content crime and reliability failures. It partly holds for five and departs for one. The gaps follow a pattern. For the catastrophic risks, live measures adopt licensing's testing and reporting, but not its permission. No measure pools liability the way Price-Anderson does, and California dropped the one certified liability cap on offer. The missing elements are the ones that decide who pays when a tested model still causes harm.
+
+Tying each risk to its underlying activity moved three results. Cyberattacks tie between the class action, which is how data-breach claims are in fact litigated, and oil spill liability, which is the regime the 2021 article proposed for them: data, like oil, is a valuable resource that does region-wide harm under careless oversight. Reliability failures match strict products liability on all eight variables. Biological and chemical risks tie licensing with the SAFETY Act, which suggests permission before release paired with a certified liability cap for developers whose safeguards are approved.
+
+Labour market matches displacement adjustment on all six compared variables. It is also the risk the 2021 article addressed directly, in its proposal for employer-funded retraining.
+
+Type of Harm and Social Value 2 are the most frequent misses. Third-party wrongdoers do appear in the historical regimes, in Section 230 and the SAFETY Act. What has no precedent are the two mechanisms coded for the catastrophic risks: a harm that spreads on its own, as an engineered pathogen would, and a product that acts as the agent, as in loss of control. Both risks miss on Type of Harm against every regime in the map.
+
+
+\subsection*{Limitations}
+\addcontentsline{toc}{subsection}{Limitations}
+
+\begin{itemize}[leftmargin=1.5em,itemsep=0.3em,topsep=0.4em]
+\item \textbf{Scope of the method.} The Ratio Method narrows a design choice to the precedents whose shape fits a risk, and shows which of their elements current policy lacks. It does not complete the design. Each element it suggests still needs legal and institutional analysis before it is adopted. Institutions, enforcement capacity, cost and politics all sit outside the eight variables.
+\item \textbf{Live policy.} Status is as of November 2026. Much of it comes from agency pages, law-firm alerts and press reports rather than statutory text. Bills and lab frameworks change often, and the verdicts should be re-checked as they do.
+\item \textbf{Figures.} The numbers come from different years, countries and populations. Several are not specific to AI: the FBI and ITRC counts cover all internet crime and all data breaches, and AI's share is not reported. They fix the order of magnitude, not the ratio.
+\item \textbf{Sources.} The Appendix lists the source for each figure. Every figure was cite-checked against its source in October 2026; nine were tightened as a result and are marked in the table (the smoker count and NPL count updated to current data; the securities-filing range widened; the TAA start year, the sulfanilamide and thalidomide attributions, the Three Mile Island evacuation source and the 9/11 death-toll source corrected; the employment-decline figure dated). Citations to the Report give section and opening page; the eight risks are defined at \S\S~2.1.1--2.3.2 (pp.~45--95).
+\item \textbf{Weights.} Every column counts equally. The checks drop one column at a time and re-rank under six alternative weightings (see ``Weight sensitivity'' above). The leader is stable where there is one and the ties are weight-dependent. Alternative classifications of the regimes have not been tested.
+\item \textbf{The N/A rule.} Litigation Costs are coded N/A for biological and chemical risks and for loss of control, on the ground that liability after the fact is not a meaningful remedy. That coding is not neutral. Under the matching rules a shared N/A drops the column and a one-sided N/A counts as a miss, so every ex post regime loses two columns against these two risks before any comparison is made, while licensing and displacement adjustment, the two regimes also coded N/A, lose none. The N/A coding therefore pre-commits part of the result toward ex ante licensing for exactly the two risks where licensing wins. The alternative is to code Litigation Costs for these risks on their merits (very high: causation across a spreading harm; extreme: no plaintiff may remain to sue) and compare on all eight columns. Whether licensing still leads under that coding has not been tested; the Type of Harm result, on which both risks miss against every regime, does not depend on it.
+\item \textbf{Average Damages basis.} Damages are per victim. For data breaches that means per notified person, which is far smaller than the cost to the breached organisation.
+\item \textbf{Type of Harm mapping.} Both tables need Type of Harm recast onto the six axes. Two gaps already show: lawful displacement has no reason-for-injury value, and psychological harm has no type-of-injury value.
+\item \textbf{Common cause.} Reliability failures are spread out but trace to one model, as DES traced to one product. This belongs in Type of Harm as a categorical axis, not in Frequency.
+\end{itemize}
+
+
+% =====================================================================
+\begin{landscape}
+\section*{Appendix}
+\addcontentsline{toc}{section}{Appendix}
+\label{sec:appendix}
+% =====================================================================
+
+
+\subsection*{Legal elements of each regime}
+\addcontentsline{toc}{subsection}{Legal elements of each regime}
+
+{\footnotesize\setlength{\tabcolsep}{4.0pt}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{94.6pt}>{\RaggedRight\arraybackslash}p{94.6pt}>{\RaggedRight\arraybackslash}p{100.7pt}>{\RaggedRight\arraybackslash}p{125.1pt}>{\RaggedRight\arraybackslash}p{109.9pt}>{\RaggedRight\arraybackslash}p{85.5pt}@{}}
+\toprule
+\textbf{Regime} & \textbf{Who is liable} & \textbf{Liability standard} & \textbf{How victims are paid} & \textbf{Cap, fund or insurance} & \textbf{Required before acting} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\multicolumn{6}{@{}l}{\textbf{Group 1. Ordinary tort.}} \\*[3pt]
+Abnormally dangerous activity \textit{(Rylands, 1868)} & The person carrying on the activity. & Strict: liable even after taking all reasonable care. & Individual tort suits for damages. & None. & None. \\
+\rowrule
+Strict products liability \textit{(Greenman, 1963; \S 402A, 1965)} & The manufacturer and every seller in the chain. & Strict for defects; design and warning claims usually turn on risk against utility. & Individual suits, often consolidated in multidistrict litigation. & None federally; some states cap non-economic damages. & None under the doctrine itself. \\
+\rowrule
+Market-share liability \textit{(Sindell, 1980)} & Every maker of an identical product. & When the injurer cannot be identified, each maker answers for its share of the market. & Damages divided by market share. & Each maker's exposure is limited to its share. & None. \\
+\addlinespace[5pt]
+\multicolumn{6}{@{}l}{\textbf{Group 2. Aggregation of claims.}} \\*[3pt]
+Fraud-on-the-market class action \textit{(Basic, 1988)} & The issuer and officers who make a material misstatement. & Intent or recklessness; each investor's reliance is presumed. & One class action for all investors; the recovery is split pro rata. & None; the 1995 securities reform act limits pleading and the measure of damages. & Mandatory disclosure: registration and periodic reports. \\
+\rowrule
+Statutory damages/public enforcer \textit{(FTC Act, 1914; TCPA, 1991)} & The caller or marketer. & Breach of a rule; no proof of loss is needed. & Fixed damages per violation (\$500, up to \$1,500 if willful, under the TCPA); FTC penalties and redress. & None; damages are fixed per violation. & Consent rules and the Do Not Call registry. \\
+\rowrule
+Tobacco Master Settlement \textit{(1998)} & The participating cigarette makers. & Negotiated settlement; no fault adjudicated. & Annual payments to the states, without end, to recover public health costs (about \$206 billion over the first 25 years). & Payments set by formula and adjusted for sales volume. & Marketing limits, including a ban on targeting youth. \\
+\rowrule
+CERCLA / Superfund \textit{(1980)} & Past and present owners and operators, waste generators and transporters. & Strict, retroactive, and joint and several. & The government cleans up and sues for its costs, or orders the parties to clean up. Covers cleanup and natural-resource damage, not personal injury. & Superfund trust fund, financed in part by excise taxes on chemicals and petroleum. & None under CERCLA; waste handling is regulated separately. \\
+\addlinespace[5pt]
+\multicolumn{6}{@{}l}{\textbf{Group 3. No-fault funds.}} \\*[3pt]
+Workers' compensation \textit{(Germany 1884; US 1910s)} & The employer. & No-fault: any injury arising out of and in the course of employment. & Scheduled medical and wage benefits through an administrative claim. Workers give up the right to sue. & Employer must insure or self-insure. & Proof of insurance coverage. \\
+\rowrule
+Vaccine injury compensation \textit{(1986)} & A federal trust fund pays first; makers are largely shielded from design-defect suits. & No-fault; a table of listed injuries presumes causation. & Claims heard in the Court of Federal Claims (the vaccine court). & Trust fund financed by a \$0.75 excise tax per disease covered, per dose. & FDA licensure of each vaccine. \\
+\rowrule
+Displacement adjustment \textit{(TAA, 1962; WARN, 1988)} & TAA: the federal government. WARN: the employer. & TAA: workers show that trade contributed to their job loss. WARN: no fault; a duty of notice. & Retraining, income support and job-search help; back pay where notice was missing. & Federal appropriations; TAA's authority lapsed in July 2022. & WARN: 60 days' notice before a mass layoff or plant closing. \\
+\addlinespace[5pt]
+\multicolumn{6}{@{}l}{\textbf{Group 4. Catastrophic risk.}} \\*[3pt]
+Ex ante licensing \textit{(FDA, NRC, FAA, Select Agent rules)} & The license or certificate holder. & Permission is required; the regulator sets the safety standard. & No compensation scheme of its own; tort suits continue, sometimes preempted. & None. & Approval or certification, inspection, and ongoing reporting of adverse events and incidents. \\
+\rowrule
+Price-Anderson (Nuclear Liability) \textit{(1957)} & All public liability is channeled to the plant operator, whoever caused the accident. & For a major accident, defenses are waived: effectively strict. & Claims paid from layered insurance; above the cap, Congress decides. & Private insurance first (\$500 million per site), then a pool every reactor operator pays into after an accident; about \$16 billion per incident in total. & NRC license and mandatory financial protection. \\
+\rowrule
+Oil spill liability \textit{(Oil Pollution Act, 1990)} & The responsible party: the vessel owner or operator, or the facility owner. & Strict for cleanup costs and damages. & Claims go to the responsible party first, then to a federal trust fund. & Capped by vessel size or facility type; no cap for gross negligence or breaking safety rules. Trust fund financed by a per-barrel tax. & Certificate of financial responsibility (proof of ability to pay up to the cap) and response plans. \\
+\rowrule
+Space Liability Convention \textit{(1972)} & The launching state. & Absolute for damage on Earth or to aircraft; fault-based for damage in space. & Claims between states, with a claims commission as fallback. & None in the treaty; US launch licensees must insure to a set amount, with federal indemnification above it. & National launch licensing (the FAA in the US). \\
+\addlinespace[5pt]
+\multicolumn{6}{@{}l}{\textbf{Group 5. Shields.}} \\*[3pt]
+Intermediary immunity \textit{(CDA s.230, 1996)} & The user who created the content; the platform is immune. & Immunity, with exceptions for federal criminal law, intellectual property and sex trafficking. & Only from the content's author. & Not applicable. & None; good-faith moderation is protected. \\
+\rowrule
+SAFETY Act \textit{(2002)} & The seller of an approved anti-terrorism technology; claims run only against the seller, in federal court. & Designation caps liability; certification adds a presumption of immunity. & From the insurance the seller must carry; no punitive damages. & Liability capped at the insurance DHS sets. & Voluntary DHS review and designation. \\
+\end{longtable}}
+\end{landscape}
+
+\subsection*{Matching rules}
+\addcontentsline{toc}{subsection}{Matching rules}
+
+\needspace{9\baselineskip}
+{\small\setlength{\tabcolsep}{4.0pt}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{92.4pt}>{\RaggedRight\arraybackslash}p{369.4pt}@{}}
+\toprule
+\textbf{Rule} & \textbf{How it is applied} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Underlying activity & Each regime and each risk is tied to the ordinary economic activity that produces the harm. Social Value 1 and 2 describe that activity, not the harm. \\
+\rowrule
+Frequency 1 steps & Incidents per year, relative to the exposed population. 0: none observed, or under 1 in 10 million. 1: up to 1 in 100,000. 2: up to 1 in 1,000. 3: up to 1 in 10. 4: up to 1 per person. 5: more than 1 per person. \\
+\rowrule
+Frequency 2 steps & People affected per incident. 0: none. 1: up to 10. 2: up to 1,000. 3: up to 100,000. 4: up to 10 million. 5: more than 10 million. \\
+\rowrule
+Average Damages steps & Harm per victim, relative to GDP per capita. 0: under 0.1\%. 1: under 10\%. 2: up to 1 times. 3: up to 10 times. 4: up to 100 times. 5: more, including death. \\
+\rowrule
+Other columns & Social Value 1 and both Litigation Costs columns are coded by judgment on the same six steps: near zero, low, medium, high, very high, extreme. Where no count exists, the cell says ``judgment''. \\
+\rowrule
+Match & A column matches when the risk and the regime sit on the same step or one step apart. A range such as ``low to medium'' counts as both steps. \\
+\rowrule
+Social Value 2 & Coded in four categories: averse, split, accepting, favorable. Matches only on the same category. \\
+\rowrule
+Type of Harm & Coded on three parts: kind of injury, who or what does the harm, and onset. Matches when at least two of the three agree. Two mechanisms, spreading (a harm that propagates on its own) and a product acting on its own, appear in AI risks only; no historical regime is coded with either. \\
+\rowrule
+``N/A'' & N/A on both sides: not compared, because a shared N/A reflects one legal fact, not independent similarity. N/A on one side only: a miss. This rule is not neutral between regimes; see ``The N/A rule'' under Limitations. \\
+\rowrule
+Ranking & Regimes are ranked by matches minus misses. Every compared column carries equal weight. That is a default, not a finding (see Open Items). \\
+\rowrule
+Robustness & Each result is re-run under strict matching (same step only) and with each column dropped in turn. \\
+\end{longtable}}
+
+\subsection*{Historical regimes: activity, frequency and damages}
+\addcontentsline{toc}{subsection}{Historical regimes: activity, frequency and damages}
+
+\needspace{9\baselineskip}
+{\footnotesize\setlength{\tabcolsep}{4.0pt}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{74.4pt}>{\RaggedRight\arraybackslash}p{74.4pt}>{\RaggedRight\arraybackslash}p{102.9pt}>{\RaggedRight\arraybackslash}p{102.9pt}>{\RaggedRight\arraybackslash}p{83.2pt}@{}}
+\toprule
+\textbf{Regime} & \textbf{Underlying activity} & \textbf{Frequency 1: incident rate} & \textbf{Frequency 2: scale per incident} & \textbf{Average damages} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\multicolumn{5}{@{}l}{\textbf{Group 1. Ordinary tort.}} \\*[3pt]
+Abnormally dangerous activity \textit{(Rylands, 1868)} & Hazardous land use: reservoirs, blasting, storing explosives. & Low (judgment). No national count; claims arise case by case. & Low to medium: one neighbouring mine owner in Rylands; a neighbourhood in a blast. & High (judgment): a flooded mine, a destroyed building. \\
+\rowrule
+Strict products liability \textit{(Greenman, 1963; \S 402A, 1965)} & Mass manufacture and sale of consumer goods. & High: 20 million people injured a year in a population of about 205 million, roughly 1 in 10 (National Commission on Product Safety, 1970). & Low: one user per incident; the defect is shared across the product line. & Medium for the typical injury. Of the 20 million, 110,000 were permanently disabled and 30,000 killed. \\
+\rowrule
+Market-share liability \textit{(Sindell, 1980)} & Prescription drug manufacturing: DES, sold by roughly 200 firms. & Medium: about 1 in 1,000 exposed daughters developed clear-cell cancer; 5 to 10 million people were exposed, 1938 to 1971. & Low: one patient per incident; the product is shared. & High to very high: cancer diagnosed in young adulthood. \\
+\addlinespace[5pt]
+\multicolumn{5}{@{}l}{\textbf{Group 2. Aggregation of claims.}} \\*[3pt]
+Fraud-on-the-market class action \textit{(Basic, 1988)} & Issuing and trading public securities. & Low: roughly 200 to 230 securities class actions are filed a year. & High to very high: thousands to millions of shareholders per misstatement. & Low: a small fraction of each investor's holding. \\
+\rowrule
+Statutory damages/public enforcer \textit{(FTC Act, 1914; TCPA, 1991)} & Telemarketing and mass consumer marketing. & Extreme: 52.8 billion robocalls in the US in 2024, nearly 200 per adult (YouMail). & Low: one recipient per call. & Tiny: a nuisance call. The statute fixes \$500 per violation, \$1,500 if wilful. \\
+\rowrule
+Tobacco Master Settlement \textit{(1998)} & Manufacture and sale of cigarettes. & High: about 480,000 US deaths a year; 28.8 million adults smoked in 2022, down from roughly 45 million in the mid-2000s, so on the order of 1 to 2 in 100 (CDC). & Low: one smoker at a time; the product is shared. & Very high to extreme: chronic disease and death. The settlement: \$206 billion over 25 years to 46 states. \\
+\rowrule
+CERCLA / Superfund \textit{(1980)} & Industrial production and chemical waste disposal. & Medium (judgment): about 1,340 sites on the National Priorities List. & High: a community per site; about 950 families were relocated from Love Canal. & High (judgment): homes lost, long-term health effects. \\
+\addlinespace[5pt]
+\multicolumn{5}{@{}l}{\textbf{Group 3. No-fault funds.}} \\*[3pt]
+Workers' compensation \textit{(Germany 1884; US 1910s)} & Industrial employment: factories, railroads, mines. & High: about 23,000 industrial deaths in 1913 among 38 million US workers (61 per 100,000); non-fatal injuries were far more common. & Low: one worker per incident. & Medium: lost wages and medical costs for the typical injury. \\
+\rowrule
+Vaccine injury compensation \textit{(1986)} & Childhood vaccine manufacture and mass immunisation. & Near zero: about 1 person compensated per 1 million doses distributed (HRSA). & Low: one patient per incident. & High: serious, sometimes permanent injury. \\
+\rowrule
+Displacement adjustment \textit{(TAA, 1962; WARN, 1988)} & Trade liberalisation and plant closings. & Medium: more than 5 million workers served by Trade Adjustment Assistance since 1974, on the order of 100,000 a year. & Medium to high: WARN covers layoffs of 50 or more at employers of 100 or more; large closings reach thousands. & Medium to high: lasting earnings losses. \\
+\addlinespace[5pt]
+\multicolumn{5}{@{}l}{\textbf{Group 4. Catastrophic risk.}} \\*[3pt]
+Ex ante licensing \textit{(FDA, NRC, FAA, Select Agent rules)} & Marketing new drugs; operating reactors; certifying aircraft and airlines; handling dangerous pathogens. & Near zero: rare events. & High to extreme: thousands of children affected by thalidomide worldwide, about 10,000 by the standard estimate; a reactor or pathogen release could reach far more. (The 1938 Act followed more than 100 deaths from Elixir Sulfanilamide.) & Extreme: death and birth defects. \\
+\rowrule
+Price-Anderson (Nuclear Liability) \textit{(1957)} & Commercial nuclear power generation. & Near zero: one major US accident (Three Mile Island, 1979). & High to very high: the 1957 federal study (WASH-740) projected up to 3,400 deaths and 43,000 injuries; about 140,000 people left the area around Three Mile Island. & Extreme as projected: deaths, and \$7 billion in property damage in 1957 dollars. Actual Three Mile Island claims: about \$71 million in total, no deaths. \\
+\rowrule
+Oil spill liability \textit{(Oil Pollution Act, 1990)} & Transporting and drilling for oil at sea. & Near zero to low (judgment): major spills are rare. The Act followed the Exxon Valdez spill of 1989. & High to very high: more than 32,000 claimants in the Exxon Valdez punitive-damages class; Deepwater Horizon reached the coastal economies of five states. & Low to medium: 0.6\% of GDP per capita when spread across the affected states (the 2021 article); far more for fishing and tourism businesses. \\
+\rowrule
+Space Liability Convention \textit{(1972)} & Government and commercial space launch. & Near zero: one claim since 1972 (Cosmos 954, 1978). & None to low: no one was injured; debris fell across northern Canada. & High, borne by a state: Canada claimed C\$6 million and settled for C\$3 million. \\
+\addlinespace[5pt]
+\multicolumn{5}{@{}l}{\textbf{Group 5. Shields.}} \\*[3pt]
+Intermediary immunity \textit{(CDA s.230, 1996)} & Hosting user-generated content online. & Very high (judgment): Prodigy alone carried about 60,000 postings a day for 2 million subscribers in 1995. & Low: one person defamed or defrauded per posting. & Low to medium (judgment). \\
+\rowrule
+SAFETY Act \textit{(2002)} & Selling anti-terrorism and security technology. & Near zero: one attack on the scale of 11 September 2001. & High: 2,977 killed and thousands injured. & Extreme: death. \\
+\end{longtable}}
+
+\begin{landscape}
+\subsection*{Historical regimes: social value, type of harm, litigation costs and output}
+\addcontentsline{toc}{subsection}{Historical regimes: social value, type of harm, litigation costs and output}
+
+{\footnotesize\setlength{\tabcolsep}{4.0pt}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{102.4pt}>{\RaggedRight\arraybackslash}p{60.2pt}>{\RaggedRight\arraybackslash}p{90.4pt}>{\RaggedRight\arraybackslash}p{81.3pt}>{\RaggedRight\arraybackslash}p{75.3pt}>{\RaggedRight\arraybackslash}p{90.4pt}>{\RaggedRight\arraybackslash}p{102.4pt}@{}}
+\toprule
+\textbf{Regime} & \textbf{Social value 1} & \textbf{Social value 2} & \textbf{Type of harm} & \textbf{Litigation costs 1} & \textbf{Litigation costs 2} & \textbf{Output} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\multicolumn{7}{@{}l}{\textbf{Group 1. Ordinary tort.}} \\*[3pt]
+Abnormally dangerous activity \textit{(Rylands, 1868)} & Moderate & Split: tolerated, uncommon & Physical/property, proximate & Moderate & High: care was taken, no fault to prove & Strict liability on the actor \\
+\rowrule
+Strict products liability \textit{(Greenman, 1963; \S 402A, 1965)} & High & Accepting of mass-produced goods & Physical, via product & High: evidence inside the factory & High: negligence unprovable & Strict liability on the manufacturer \\
+\rowrule
+Market-share liability \textit{(Sindell, 1980)} & High: prescription drugs & Accepting: medicine is valued & Physical, onset delayed a generation & High & Very high: can't identify which maker & Liability by market share \\
+\addlinespace[5pt]
+\multicolumn{7}{@{}l}{\textbf{Group 2. Aggregation of claims.}} \\*[3pt]
+Fraud-on-the-market class action \textit{(Basic, 1988)} & High: capital markets & Accepting: public investing is ordinary & Financial, intangible & High: claim cost exceeds individual loss & Very high: individual reliance & Presumption + class aggregation \\
+\rowrule
+Statutory damages/public enforcer \textit{(FTC Act, 1914; TCPA, 1991)} & Medium & Averse: unsolicited calls are widely resented & Financial or rights, intangible & Very high: claim cost exceeds recovery & Moderate: violation easy to show & Fixed damages; agency sues \\
+\rowrule
+Tobacco Master Settlement \textit{(1998)} & Low & Averse: by 1998 public opinion had turned against smoking & Physical, prolonged & High & Very high: individual causation, assumed risk & States recover public costs \\
+\rowrule
+CERCLA / Superfund \textit{(1980)} & High: industrial production & Split: industry valued, dumping feared & Environmental, prolonged & High: decades-old records & Very high: many or defunct defendants & Retroactive strict liability + fund \\
+\addlinespace[5pt]
+\multicolumn{7}{@{}l}{\textbf{Group 3. No-fault funds.}} \\*[3pt]
+Workers' compensation \textit{(Germany 1884; US 1910s)} & Very high & Accepting of industrialization & Physical, workplace, immediate & High: worker vs employer & Very high: fault defenses beat most claims & No-fault benefits, employer-funded \\
+\rowrule
+Vaccine injury compensation \textit{(1986)} & Very high & Strongly favorable & Physical, via product & High & High: medical causation & No-fault fund; maker shielded \\
+\rowrule
+Displacement adjustment \textit{(TAA, 1962; WARN, 1988)} & Very high: gains from trade & Split: trade valued, closings resented & Financial, prolonged & N/A: no claim exists & N/A: no wrongful act & Notice, retraining, income support \\
+\addlinespace[5pt]
+\multicolumn{7}{@{}l}{\textbf{Group 4. Catastrophic risk.}} \\*[3pt]
+Ex ante licensing \textit{(FDA, NRC, FAA, Select Agent rules)} & High & Split: valued but feared & Physical, mass, spanning & N/A & N/A & Permission before the act \\
+\rowrule
+Price-Anderson (Nuclear Liability) \textit{(1957)} & High & Split; the state wanted the industry & Physical, mass, spanning & Low: cause obvious & N/A: problem is solvency, not proof & Channeling, insurance, pool, cap \\
+\rowrule
+Oil spill liability \textit{(Oil Pollution Act, 1990)} & Very high: oil and gas & Split: fuel valued, spills feared & Environmental + financial, immediate & Moderate: the source of a spill is usually evident & Moderate: strict liability; the responsible party is known & Strict liability capped by carrier size; uncapped for gross negligence; proof of financial responsibility; trust fund \\
+\rowrule
+Space Liability Convention \textit{(1972)} & High & Favorable & Physical, cross-border & High: foreign actor & High: jurisdiction & Absolute liability on launching state \\
+\addlinespace[5pt]
+\multicolumn{7}{@{}l}{\textbf{Group 5. Shields.}} \\*[3pt]
+Intermediary immunity \textit{(CDA s.230, 1996)} & Very high & Strongly favorable (speech) & Rights or financial, intangible, third-party agent & High: anonymous third party & High & Intermediary immune; third party liable \\
+\rowrule
+SAFETY Act \textit{(2002)} & High: defensive technology & Favorable & Physical, third-party malice & Moderate & Moderate & Liability capped at insurance level \\
+\end{longtable}}
+\end{landscape}
+
+\subsection*{AI risks: activity, frequency and damages}
+\addcontentsline{toc}{subsection}{AI risks: activity, frequency and damages}
+
+\needspace{9\baselineskip}
+{\footnotesize\setlength{\tabcolsep}{4.0pt}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{56.9pt}>{\RaggedRight\arraybackslash}p{72.2pt}>{\RaggedRight\arraybackslash}p{144.5pt}>{\RaggedRight\arraybackslash}p{81.0pt}>{\RaggedRight\arraybackslash}p{83.2pt}@{}}
+\toprule
+\textbf{Risk} & \textbf{Underlying activity} & \textbf{Frequency 1: incident rate} & \textbf{Frequency 2: scale per incident} & \textbf{Average damages} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+AI content crime & Generative media tools: image, voice, video and text generation. & Medium to high. AI-specific counts are partial: 67,000 reports of generative-AI child exploitation to NCMEC in 2024, up from 4,700 in 2023. All US internet crime: 859,532 FBI complaints in 2024; the AI share is not reported. & Low: one victim per incident; a campaign repeats the incident. & Low to medium: the average loss per FBI complaint in 2024 was \$19,372, about a quarter of US GDP per capita. Dignitary harm is unpriced. \\
+\rowrule
+Influence / manipulation & AI-generated persuasive content: advertising, marketing, political messaging. & Low to medium (judgment). The Report (\S 2.1.2, p.~50): documented, not yet widespread. No incident count exists. & Very high (judgment): a campaign addresses a population; reach is unmeasured. & Tiny to low per person; unmeasured. \\
+\rowrule
+Cyberattacks & AI-assisted software engineering and security testing. & Medium: 3,158 US data compromises in 2024 (ITRC), among several million firms. The AI share is not reported. The Report cites an AI agent finding 77\% of the vulnerabilities in one competition (\S 2.1.3, p.~57). & Very high: 1.7 billion victim notices in 2024, about 540,000 per compromise; six breaches exceeded 100 million each. & Low to medium per notified person. Per breached organisation: \$4.88 million on average (IBM, 2024). \\
+\rowrule
+Biological and chemical & AI-assisted biological and chemical research. & None observed. & Very high to extreme: a chemical release could reach thousands; the reference class for an engineered pathogen is COVID-19, about 7 million reported deaths (WHO). & Extreme: death. \\
+\rowrule
+Reliability failures & AI assistants and agents used for professional and everyday tasks. & Very high (judgment): errors are routine across about 800 million weekly users of one assistant alone (OpenAI, 2025). No incident count exists. & Low: one user per error; the cause is shared across the model. & Low to medium. Examples: a US\$5,000 court sanction for fabricated citations (Mata v. Avianca, 2023); C\$812 awarded against an airline for its chatbot's advice (Moffatt v. Air Canada, 2024). \\
+\rowrule
+Loss of control & Developing and deploying highly autonomous frontier AI systems. & None observed. This is a historical count, not a forecast. & Extreme (judgment): by definition, not contained. & Extreme: unbounded. \\
+\rowrule
+Labour market & Employers automating cognitive work. & Medium (judgment). The Report (\S 2.3.1, p.~84): no effect on overall employment so far. One study: a 13\% relative decline in employment for workers aged 22 to 25 in the most AI-exposed occupations, as of July 2025 data (Brynjolfsson, Chandar \& Chen, 2025); the authors' August 2026 update puts it at 16\% to 19\%. & Medium to high: a team or cohort per deployment. & Medium to high: lasting earnings losses. \\
+\rowrule
+Human autonomy & Consumer AI assistants and companion apps. & High: tens of millions of companion-app users (the Report, \S 2.3.2, p.~89). OpenAI estimates 0.15\% of weekly users show heightened emotional attachment, about 1.2 million people at 800 million weekly users. & Low: one user per incident; the product is shared. & Low to medium; unmeasured. \\
+\end{longtable}}
+
+\subsection*{AI risks: social value, type of harm and litigation costs}
+\addcontentsline{toc}{subsection}{AI risks: social value, type of harm and litigation costs}
+
+\needspace{9\baselineskip}
+{\footnotesize\setlength{\tabcolsep}{4.0pt}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{58.0pt}>{\RaggedRight\arraybackslash}p{70.9pt}>{\RaggedRight\arraybackslash}p{86.0pt}>{\RaggedRight\arraybackslash}p{86.0pt}>{\RaggedRight\arraybackslash}p{68.8pt}>{\RaggedRight\arraybackslash}p{60.2pt}@{}}
+\toprule
+\textbf{Risk} & \textbf{Social value 1} & \textbf{Social value 2} & \textbf{Type of harm} & \textbf{Litigation costs 1} & \textbf{Litigation costs 2} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+AI content crime & High: used across media, advertising and design & Split: popular; contested over deepfakes and creators' rights & Financial + dignitary, intangible, third-party malice & High: anonymous perpetrator, claim cost exceeds loss & High: developer remote from the harm \\
+\rowrule
+Influence / manipulation & High & Split: persuasion is ordinary and protected; AI-made persuasion is distrusted & Rights, intangible, prolonged & Very high & Very high: causation near-unprovable \\
+\rowrule
+Cyberattacks & High: software underpins most industries & Accepting of automated coding and security tools & Financial, intangible, third-party malice & High: attribution & Moderate \\
+\rowrule
+Biological and chemical & High: drug discovery and biomedical research & Favorable: medical research is strongly valued & Biological + physical harm; spreading; onset uncertain & N/A ex post & N/A ex post \\
+\rowrule
+Reliability failures & Very high & Accepting: tolerant of errors so far & Financial, via product, immediate & Moderate: failure visible & High: fault is inside the model \\
+\rowrule
+Loss of control & High & Split: wanted for productivity, feared for autonomy & Physical + financial harm; the product acts on its own; onset uncertain & N/A ex post & N/A ex post \\
+\rowrule
+Labour market & Very high: productivity gains & Split: gains valued, job loss feared & Financial, prolonged & N/A: no claim exists & N/A: no wrongful act \\
+\rowrule
+Human autonomy & Moderate & Split & Psychological, prolonged & High & Very high: causation and consent \\
+\end{longtable}}
+
+\subsection*{Sources for the figures cited}
+\addcontentsline{toc}{subsection}{Sources for the figures cited}
+
+\needspace{9\baselineskip}
+{\footnotesize\setlength{\tabcolsep}{4.0pt}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{145.2pt}>{\RaggedRight\arraybackslash}p{226.9pt}>{\RaggedRight\arraybackslash}p{81.7pt}@{}}
+\toprule
+\textbf{Figure} & \textbf{Source} & \textbf{Status} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+20 million injured, 110,000 disabled, 30,000 killed a year & National Commission on Product Safety, Final Report (1970) & Checked, Sept 2026 \\
+\rowrule
+859,532 complaints; \$16.6 billion; \$19,372 average loss & FBI Internet Crime Complaint Center, 2024 Annual Report & Checked, Sept 2026 \\
+\rowrule
+4,700 (2023) and 67,000 (2024) generative-AI reports & National Center for Missing \& Exploited Children, CyberTipline data & Checked, Sept 2026 \\
+\rowrule
+3,158 compromises; 1.7 billion victim notices & Identity Theft Resource Center, 2024 Annual Data Breach Report (as updated) & Checked, Sept 2026 \\
+\rowrule
+52.8 billion robocalls; nearly 200 per adult & YouMail Robocall Index, 2024 & Checked, Sept 2026 \\
+\rowrule
+77\% of vulnerabilities; tens of millions of companion users; no effect on overall employment; manipulation documented, not widespread & The Report, executive summary (p.~11) and \S\S~2.1.2 (p.~50), 2.1.3 (p.~57), 2.3.1 (p.~84), 2.3.2 (p.~89) & Checked, Sept 2026; section pinpoints added Oct 2026 \\
+\rowrule
+Tobacco: about \$0.85 to 1 trillion a year worldwide & MarketLine, Tobacco \& Tobacco Products Global Industry Guide (2024: \$844 billion); Statista (2024: \$965 billion) & Checked, Sept 2026 \\
+\rowrule
+Automobiles: about \$2 to 2.5 trillion a year in new car sales worldwide & MarketLine, New Cars Global Industry Guide (2024: \$2.44 trillion); Statista (2024: \$1.98 trillion) & Checked, Sept 2026 \\
+\rowrule
+Vaccines: about \$50 billion a year worldwide, excluding COVID-19 & Industry market estimates for 2024; WHO Global Vaccine Market Report for market structure & Checked, Sept 2026 \\
+\rowrule
+Capital markets: about \$30 trillion raised a year worldwide; \$157.8 trillion equity market capitalization & SIFMA, Capital Markets Fact Book 2026 (2025 data) & Checked, Sept 2026 \\
+\rowrule
+\$1.3 trillion of US economic activity from oil and gas (2015); Deepwater Horizon ratios & PwC for the American Petroleum Institute (2017) and the Sample Data Set, both as cited in Margolin \& Frazier (2021) & From the article \\
+\rowrule
+More than 32,000 Exxon Valdez claimants (the punitive-damages class) & Exxon Shipping Co. v. Baker, 554 U.S. 471, 479 \& n.6 (2008) & Checked, Oct 2026 \\
+\rowrule
+23,000 industrial deaths among 38 million workers (1913) & CDC, ``Improvements in Workplace Safety,'' 48 MMWR 461 (June 11, 1999), citing Bureau of Labor Statistics & Checked, Oct 2026 \\
+\rowrule
+480,000 deaths a year; 28.8 million adult smokers (2022); about 45 million in the mid-2000s & CDC: 2014 Surgeon General's Report (deaths); ``Cigarette Smoking in the United States,'' 2022 data (smokers) & Checked, Oct 2026 (smoker count updated) \\
+\rowrule
+\$206 billion over 25 years; 46 states & Master Settlement Agreement (1998); GAO, Tobacco Settlement, GAO-01-851 (2001) & Checked, Oct 2026 \\
+\rowrule
+5 to 10 million exposed; about 1 in 1,000; roughly 200 firms & NCI, DES Exposure and Cancer fact sheet; Sindell v. Abbott Laboratories, 26 Cal. 3d 588, 602 (1980) & Checked, Oct 2026 \\
+\rowrule
+Roughly 200 to 230 securities class actions a year (215 in 2023; 225 in 2024) & Cornerstone Research \& Stanford Securities Class Action Clearinghouse, Securities Class Action Filings: 2024 Year in Review & Checked, Oct 2026 (range widened) \\
+\rowrule
+About 1,340 National Priorities List sites (1,343 final, March 2026); about 950 Love Canal families & EPA, Current NPL Updates; EPA Region 2 on Love Canal & Checked, Oct 2026 (NPL count updated) \\
+\rowrule
+About 1 compensated per 1 million doses & HRSA, National Vaccine Injury Compensation Program Data \& Statistics (Oct. 2026) & Checked, Oct 2026 \\
+\rowrule
+More than 5 million workers since 1974; WARN thresholds & Department of Labor, TAA program inventory; 29 U.S.C. \S~2101(a)(1) (coverage), \S~2102(a) (60 days' notice) & Checked, Oct 2026 (year and pinpoint corrected) \\
+\rowrule
+\$500 per violation; up to \$1,500 at the court's discretion for wilful violations & 47 U.S.C. \S~227(b)(3)(B)--(C) & Checked, Oct 2026 \\
+\rowrule
+More than 100 deaths, 107 by the standard count (Elixir Sulfanilamide); thousands of children, about 10,000 by the standard estimate (thalidomide) & FDA history (``more than 100''; ``thousands''); Wax, Annals of Internal Medicine (1995) for 107; the 10,000 figure is from secondary literature, not FDA & Checked, Oct 2026 (attribution corrected) \\
+\rowrule
+3,400 deaths, 43,000 injuries, \$7 billion (projected); \$71 million and about 140,000 to 144,000 people (Three Mile Island) & AEC, WASH-740 (1957); NRC Backgrounder, Nuclear Insurance and Disaster Relief (\$71 million); Kemeny Commission and Dickinson College TMI archive (evacuation) & Checked, Oct 2026 (evacuation source corrected) \\
+\rowrule
+C\$6.04 million claimed, C\$3 million paid & Canada, Statement of Claim (Jan. 23, 1979) \P{}\P~8, 24; Canada--USSR Protocol (Apr. 2, 1981), art. I & Checked, Oct 2026 \\
+\rowrule
+60,000 postings a day; at least 2 million subscribers & Stratton Oakmont, Inc. v. Prodigy Services Co., 1995 WL 323710, at *1, *3 (N.Y. Sup. Ct. 1995) & Checked, Oct 2026 \\
+\rowrule
+2,977 killed & National September 11 Memorial \& Museum / NYC Office of Chief Medical Examiner. The 9/11 Commission Report gives component figures only (more than 2,600 at the World Trade Center, 125 at the Pentagon, 256 on the planes) & Checked, Oct 2026 (source corrected) \\
+\rowrule
+About 7 million reported COVID-19 deaths & WHO COVID-19 Dashboard (cumulative reported deaths just over 7 million) & Checked, Oct 2026 \\
+\rowrule
+\$4.88 million average breach cost (global average) & IBM \& Ponemon Institute, Cost of a Data Breach Report 2024 & Checked, Oct 2026 \\
+\rowrule
+US\$5,000 sanction; C\$812.02 award & Mata v. Avianca, Inc., 678 F. Supp. 3d 443 (S.D.N.Y. 2023); Moffatt v. Air Canada, 2024 BCCRT 149 & Checked, Oct 2026 \\
+\rowrule
+13\% relative employment decline, ages 22 to 25 (July 2025 data) & Brynjolfsson, Chandar \& Chen, ``Canaries in the Coal Mine?'' (Aug. 2025); the Aug. 2026 update reports 16\% to 19\% & Checked, Oct 2026 (dated) \\
+\rowrule
+0.15\% of weekly users; about 800 million weekly users & OpenAI, ``Strengthening ChatGPT's responses in sensitive conversations'' (Oct. 27, 2025) for 0.15\%; OpenAI DevDay keynote (Oct. 6, 2025) for 800 million & Checked, Oct 2026 \\
+\end{longtable}}
+
+\subsection*{Sources for the live-policy test}
+\addcontentsline{toc}{subsection}{Sources for the live-policy test}
+
+\needspace{9\baselineskip}
+{\small\setlength{\tabcolsep}{4.0pt}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{277.1pt}>{\RaggedRight\arraybackslash}p{184.7pt}@{}}
+\toprule
+\textbf{Measure} & \textbf{Source} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+TAKE IT DOWN Act & \href{https://www.ftc.gov/news-events/news/press-releases/2026/05/ftc-begins-enforcing-take-it-down-act}{www.ftc.gov} \\
+\rowrule
+NO FAKES Act & \href{https://www.dailyjournal.com/article/395055-no-fakes-act-dead-for-now-as-cruz-objects-to-unanimous-consent-request}{www.dailyjournal.com} \\
+\rowrule
+EU AI Act Article 55 (systemic-risk duties) & \href{https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-55}{ai-act-service-desk.ec.europa.eu} \\
+\rowrule
+EU AI Act: GPAI and systemic-risk obligations & \href{https://digital-strategy.ec.europa.eu/en/factpages/general-purpose-ai-obligations-under-ai-act}{digital-strategy.ec.europa.eu} \\
+\rowrule
+EU AI Act: first enforcement steps & \href{https://www.matheson.com/insights/the-european-commissions-first-use-of-ai-act-enforcement-powers/}{www.matheson.com} \\
+\rowrule
+EU Digital Omnibus on AI & \href{https://cdp.cooley.com/digital-ai-omnibus-delays-key-deadlines-introduces-new-rules/}{cdp.cooley.com} \\
+\rowrule
+EU AI Act Art. 5 (manipulation) & \href{https://fpf.org/?p=248377}{fpf.org} \\
+\rowrule
+EU marking and labelling of AI content & \href{https://www.jonesday.com/en/insights/2026/06/european-commission-publishes-final-code-of-practice-on-marking-and-labelling-aigenerated-content}{www.jonesday.com} \\
+\rowrule
+EU Product Liability Directive & \href{https://cms.law/en/int/publication/the-new-eu-product-liability-directive-eu-2024-2853}{cms.law} \\
+\rowrule
+EU AI Liability Directive withdrawal & \href{https://eapil.org/2025/10/09/european-commission-withdraws-two-proposals-assignments-of-claims-regulation-and-ai-liability-directive/}{eapil.org} \\
+\rowrule
+EU Cyber Resilience Act reporting & \href{https://www.jonesday.com/en/insights/2026/07/eu-cyber-resilience-act-24hour-reporting-duties-start-september-11-2026}{www.jonesday.com} \\
+\rowrule
+SEC cyber incident disclosure & \href{https://www.clearygottlieb.com/news-and-insights/publication-listing/new-sec-disclosure-rules-for-cybersecurity-incidents-and-governance-and-key-takeaways}{www.clearygottlieb.com} \\
+\rowrule
+CIRCIA final rule & \href{https://www.insideprivacy.com/critical-infrastructure/cisa-submits-final-circia-rule-for-omb-review/}{www.insideprivacy.com} \\
+\rowrule
+OpenAI Preparedness Framework (v2) & \href{https://cdn.openai.com/pdf/18a02b5d-6b67-4cec-ab64-68cdfbddebcd/preparedness-framework-v2.pdf}{cdn.openai.com} \\
+\rowrule
+OpenAI critical cyber capability & \href{https://openai.com/index/responding-next-frontier-critical-cyber-capabilities/}{openai.com} \\
+\rowrule
+Google DeepMind Frontier Safety Framework & \href{https://deepmind.google/frontier-safety/}{deepmind.google} \\
+\rowrule
+Anthropic Responsible Scaling Policy & \href{https://www.anthropic.com/rsp-updates}{www.anthropic.com} \\
+\rowrule
+Anthropic RSP v3 analysis (GovAI) & \href{https://governance.ai/analysis/anthropics-rsp-v3-0-how-it-works-whats-changed-and-some-reflections}{governance.ai} \\
+\rowrule
+Anthropic heightened protections, May 2025 & \href{https://www.nbcdfw.com/news/business/money-report/anthropic-adds-claude-4-security-measures-to-limit-risk-of-users-developing-weapons/3848168}{www.nbcdfw.com} \\
+\rowrule
+OpenAI trusted access for life sciences & \href{https://openai.com/form/trusted-access-for-life-sciences}{openai.com} \\
+\rowrule
+California SB 53 & \href{https://natlawreview.com/article/californias-sb-53-understanding-obligations-effect-now-and-2027}{natlawreview.com} \\
+\rowrule
+New York RAISE Act & \href{https://www.wiley.law/alert-New-York-Finalizes-RAISE-Act-for-Frontier-AI-Models-Law-Takes-Effect-January-1-2027}{www.wiley.law} \\
+\rowrule
+California SB 813 & \href{https://digitalpolicyalert.org/event/44530-independent-verification-organizations-act-sb-813-chapter-179-of-the-statutes-of-2026-enters-into-force}{digitalpolicyalert.org} \\
+\rowrule
+AI Risk Evaluation Act (S.2938) & \href{https://www.govinfo.gov/content/pkg/BILLS-119s2938is/xhtml/BILLS-119s2938is.html}{www.govinfo.gov} \\
+\rowrule
+Anthropic CEO testing proposal, June 2026 & \href{https://decrypt.co/370704/anthropic-ceo-ai-too-powerful-regulation-cant-wait}{decrypt.co} \\
+\rowrule
+AI liability insurance in the US & \href{https://www.insurancejournal.com/news/national/2026/10/14/888927.htm}{www.insurancejournal.com} \\
+\rowrule
+Garcia v. Character Technologies & \href{https://www.transparencycoalition.ai/news/important-early-ruling-in-characterai-case-this-chatbot-is-a-product-not-speech}{www.transparencycoalition.ai} \\
+\rowrule
+AI products-liability cases & \href{https://ailawsuittracker.com/issues/product-liability/}{ailawsuittracker.com} \\
+\rowrule
+AI LEAD Act (S.2937) & \href{https://www.govinfo.gov/content/pkg/BILLS-119s2937is/pdf/BILLS-119s2937is.pdf}{www.govinfo.gov} \\
+\rowrule
+RISE Act (S.2081) & \href{https://www.lummis.senate.gov/?p=73370}{www.lummis.senate.gov} \\
+\rowrule
+New York WARN AI disclosure & \href{https://natlawreview.com/article/new-york-warn-act-no-ai-related-layoffs-reported-first-year-adding-ai-related}{natlawreview.com} \\
+\rowrule
+AI-Related Job Impacts Clarity Act (S.3108) & \href{https://policyrisk.com/behind-the-curtain/legislation/S3108}{policyrisk.com} \\
+\rowrule
+Trade Adjustment Assistance termination & \href{https://www.dol.gov/newsroom/releases/osec/osec20220701}{www.dol.gov} \\
+\rowrule
+California SB 243 & \href{https://natlawreview.com/article/when-ai-feels-human-californias-sb-243-opens-door-private-lawsuits}{natlawreview.com} \\
+\rowrule
+California SB 1119 & \href{https://www.hunton.com/privacy-and-cybersecurity-law-blog/california-enacts-companion-chatbot-child-safety-requirements}{www.hunton.com} \\
+\rowrule
+GUARD Act & \href{https://www.globalpolicywatch.com/2026/05/senate-judiciary-committee-advances-guard-act-regulating-minor-use-of-ai/}{www.globalpolicywatch.com} \\
+\rowrule
+Florida v. OpenAI & \href{https://fortune.com/2026/06/01/florida-sues-openai-ceo-sam-altman-chatgpt-safety-warnings/}{fortune.com} \\
+\rowrule
+FTC study of companion chatbots & \href{https://www.mlex.com/mlex/artificial-intelligence/articles/2493030}{www.mlex.com} \\
+\end{longtable}}
+
+
+% =====================================================================
+\section*{Citation}
+\addcontentsline{toc}{section}{Citation}
+% =====================================================================
+
+\begin{verbatim}
+@online{margolin2026precedents,
+  author = {Harrison C. Margolin},
+  title  = {Precedents: Matching Frontier AI Risks to Liability Regimes},
+  year   = {2026},
+  note   = {Independent report; figures cite-checked October 2026}
+}
+\end{verbatim}
+
+\bigskip
+\noindent{\color{black!30}\rule{\textwidth}{0.4pt}}\par\smallskip
+\noindent{\small Independent work. Not affiliated with or endorsed by Anthropic or the authors of the International AI Safety Report. Every figure in the sources table was cite-checked against its source in October 2026.}
+
+
+\end{document}
